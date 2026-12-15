@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平權查核宣導系統｜J3 系列介面雛型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#243849;font:15px/1.55 "Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f5f6f7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:6px;padding:9px 17px;font-weight:600;color:white;background:#285580}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #127db8;outline-offset:2px}.primary{background:#008cc8}.danger{background:#df414a}.success{background:#07864b}.export{background:#e8ad00;color:#242b30}.muted{background:#e7ecef;color:#354a5a}.small{padding:6px 11px;font-size:13px}.top{height:58px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:4;border-bottom:1px solid #d9e0e4}.brand{font-size:23px;font-weight:800;color:#1b3547;display:flex;align-items:center;gap:9px}.mark{border:3px solid #367395;border-right-color:#a5bc72;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#86a54d}.hamb{position:absolute;left:12px;background:#eef2f4;color:#263c4d;padding:7px 13px}.role{position:absolute;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:#576978}.role select{width:auto;padding:5px 9px;font-size:13px}.layout{display:flex;min-height:calc(100vh - 58px)}aside{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #dbe1e5;padding:19px 11px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}.sidecaption{font-size:12px;color:#617483;padding:0 12px 12px}.nav{width:100%;text-align:left;background:transparent;color:#304657;border-radius:4px;font-weight:500;margin:2px 0;padding:10px 12px}.nav.active{background:#e1edf4;color:#19496b;border-left:3px solid #346e97;font-weight:700}.nav:hover{background:#edf3f6}.subnav{border-left:1px solid #dbe3e8;margin:4px 0 0 12px;padding-left:6px}.subnav .nav{font-size:13px}.navhead{font-weight:700;padding-top:17px}body.collapsed aside{display:none}main{flex:1;min-width:0;padding:0 22px 32px;background:linear-gradient(150deg,rgba(204,226,160,.7),rgba(169,219,247,.72) 38%,#f5f6f7 78%) top/100% 420px no-repeat} .crumb{font-size:12px;color:#50697b;padding-top:14px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:9px 0 16px}h1{font-size:clamp(21px,2.1vw,31px);line-height:1.3;color:#244f73;margin:0}h2{font-size:20px;color:#244f73;margin:0 0 12px}h3{font-size:17px;color:#284f6a;margin:0 0 9px}.actions,.buttons,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:rgba(255,255,255,.8);border:1px solid #d2dce2;border-radius:7px;padding:17px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;align-items:end}.field{display:block;font-weight:600;color:#344f62;font-size:14px}.field>span,.field>label{display:block;margin-bottom:5px}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #bac9d2;background:#fff;color:#233747;border-radius:5px;padding:8px 10px;width:100%;min-height:39px}input[type=radio],input[type=checkbox]{accent-color:#147aa8;width:16px;height:16px;margin:0}textarea{min-height:75px;resize:vertical}.formwrap{max-width:950px;margin:auto}.basic{display:grid;gap:14px;max-width:450px}.choices{display:flex;gap:10px 22px;flex-wrap:wrap;margin:7px 0}.choice{display:inline-flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}.question{padding:17px 0;border-top:1px solid #d1dce3}.question h3{line-height:1.6}.question .field,.follow .field{margin:12px 0;max-width:460px}.law,.hint{color:#607381;font-size:13px}.reason{padding:10px 13px;border-left:3px solid #d99336;background:#fff6e7;margin:9px 0}.reason .choice{display:flex;margin:5px 0}.tablebox{overflow:auto;border:1px solid #c3d0d9;border-radius:5px;background:rgba(255,255,255,.75)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;border:1px solid #c8d3da;text-align:left;vertical-align:top}th{background:#e1edf4;color:#28475e;white-space:nowrap;position:sticky;top:0;z-index:1}td{min-width:60px}tbody tr:nth-child(even){background:#f4f8fa}td .actions{flex-wrap:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#e5eaee;color:#435b6b;white-space:nowrap}.ok{background:#ddf2e4;color:#176c38}.bad{background:#fde3e1;color:#a92d30}.reporthead{margin:17px 0 9px;color:#285573;font-weight:700;font-size:19px}.empty{text-align:center;color:#617684;padding:28px}.footerbuttons{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:9px;background:#f6f9fa;border-top:1px solid #ccd8df;padding:12px;z-index:2}.notice{padding:10px 13px;border:1px solid #c6dbe8;background:#eef6fb;border-radius:5px;font-size:13px}.sig{border:1px dashed #91a8b5;background:white;width:100%;max-width:480px;touch-action:none;display:block}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>div{min-width:0}.searchselect{position:relative}.searchpop{position:absolute;top:100%;left:0;right:0;max-height:210px;overflow:auto;background:#fff;border:1px solid #aabdc8;box-shadow:0 5px 12px #18364b22;z-index:3}.searchpop button{display:block;text-align:left;background:white;color:#294359;font-weight:400;border-radius:0;width:100%;padding:7px 10px}.searchpop button:hover{background:#e5eff5}dialog{border:1px solid #bdccd6;border-radius:9px;padding:22px;width:min(430px,90vw);color:#263b4b}dialog::backdrop{background:#1a2e3b66}#toast{position:fixed;right:18px;bottom:18px;background:#244c68;color:white;padding:10px 17px;border-radius:6px;z-index:9;display:none}.nowrap{white-space:nowrap}.reporttable td{white-space:nowrap}.reporttable th{white-space:normal;min-width:85px}.separator{border:0;border-top:1px solid #cedae2;margin:17px 0}
+@media(max-width:850px){aside{width:190px}main{padding:0 12px 25px}.brand{font-size:17px}.role span{display:none}.dual{grid-template-columns:1fr}}@media(max-width:640px){aside{position:fixed;z-index:3;top:58px;left:0;box-shadow:3px 0 12px #0002;width:215px}.top .brand{font-size:15px}.mark{width:24px;height:24px}.role{right:5px}.role select{max-width:90px}.layout{display:block}}
+.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.rankgrid .tablebox{min-width:0}.rankgrid td{white-space:normal}@media(max-width:1050px){.rankgrid{grid-template-columns:1fr}}</style></head><body>
+<header class="top"><button class="hamb" id="hamb" aria-label="切換側邊選單">☰</button><div class="brand"><span class="mark">✓</span>平權查核宣導系統</div><div class="role"><span>雛型權限</span><select id="role" aria-label="雛型權限"><option value="all">中央</option><option value="臺北市">臺北市</option><option value="新北市">新北市</option></select></div></header>
+<div class="layout"><aside id="side"></aside><main id="main"></main></div><dialog id="dialog"><h2 id="dtitle"></h2><p id="dtext"></p><div class="actions"><button class="muted" id="dcancel">取消</button><button id="dok">確認</button></div></dialog><div id="toast" role="status"></div>
+<script>
+const Q=[{"title":"分設營業處所登記情形：1.是否已完成分設營業處所登記？2.是否已領分設營業處所登記證？","law":"租賃住宅市場發展及管理條例第 19 條","reasons":["分設營業處所未登記"],"notes":[],"reverse":false,"extra":"","groups":null},{"title":"租賃住宅廣告內容是否與事實相符並註明租賃住宅服務業者名稱？","law":"租賃住宅市場發展及管理條例第 13 條","reasons":["廣告內容與事實不符","廣告未註明租服業者名稱"],"notes":["檢查標的"],"reverse":false,"extra":"","groups":null},{"title":"有無原許可／原登記事項變更而未申請變更許可／變更登記之項目？","law":"租賃住宅市場發展及管理條例第 21 條","reasons":["許可／登記事項變更未申請變更許可／登記"],"notes":["未變更許可項目","未變更登記項目"],"reverse":true,"extra":"","groups":null},{"title":"是否僱用具備租賃住宅管理人員資格者從事包租代管業務？","law":"租賃住宅市場發展及管理條例第 25 條","reasons":["僱用未具備資格人員從事包租代管業務"],"notes":[],"reverse":false,"extra":"","groups":null},{"title":"是否置專任租賃住宅管理人員至少 1 名？","law":"租賃住宅市場發展及管理條例第 25 條","reasons":["未置專任租管人員"],"notes":[],"reverse":false,"extra":"","groups":null},{"title":"專任租賃住宅管理人員是否受僱於 2 家以上租賃住宅服務業？","law":"租賃住宅市場發展及管理條例第 25 條","reasons":["專任租管人員同時受僱 2 家以上租服業"],"notes":["已備查人數","未備查專任人數","未備查兼任人數","未具資格人員名單","同時受僱2家以上業者之專任人員名單"],"reverse":true,"extra":"","groups":null},{"title":"租賃住宅管理人員到職或異動是否報請所在地主管機關備查？","law":"租賃住宅市場發展及管理條例第 21 條","reasons":["租管人員異動未報請備查"],"notes":["租賃住宅管理人員到職或異動未備查名單"],"reverse":false,"extra":"","groups":null},{"title":"代管業是否與房東簽訂「租賃住宅委託管理契約書」後始執行業務？","law":"租賃住宅市場發展及管理條例第 28 條","reasons":["未簽訂委管約即執行代管業務"],"notes":["檢查標的"],"reverse":false,"extra":"無代管業務","groups":null},{"title":"包租業是否與房東簽訂「租賃住宅包租契約書」始刊登廣告及執行業務？","law":"租賃住宅市場發展及管理條例第 29 條","reasons":["包租業未經出租人同意轉租或未簽訂包租約即刊登廣告及執行業務"],"notes":["檢查標的"],"reverse":false,"extra":"無包租業務","groups":null},{"title":"包租業與房客簽訂轉租契約時是否提供「住宅租賃標的現況確認書」及「房東同意轉租文件」，並於轉租契約書載明「包租標的範圍」、「租期」及「得終止包租契約之事由」？","law":"租賃住宅市場發展及管理條例第 29 條","reasons":["包租業與次承租人簽訂轉租約時未提供住宅租賃標的現況確認書或出租人同意轉租文件"],"notes":[],"reverse":false,"extra":"無包租業務","groups":null},{"title":"包租業與房客簽訂轉租約後 30 日內，是否將轉租「標的範圍」、「租期」及「房客資訊」書面通知房東？","law":"租賃住宅市場發展及管理條例第 29 條","reasons":["包租業簽訂轉租約後未於 30 日內通知出租人"],"notes":["檢查標的"],"reverse":false,"extra":"無包租業務","groups":null},{"title":"房東提前終止包租契約，包租業是否於知悉終止之次日起 5 日內通知房客終止轉租契約，並協調「返還租賃住宅」、「執行屋況及附屬設備點交事務」、「退還預收租金」、「退還押金」、「協助房客優先承租其他租賃住宅」事宜？","law":"租賃住宅市場發展及管理條例第 30 條","reasons":["出租人提前終止租約，包租業未於期限內通知次承租人終止轉租契約","無正當理由未協調返還租賃住宅","無正當理由未執行屋況或附屬設備點交事務","未退還預收租金或押金"],"notes":["檢查標的"],"reverse":false,"extra":"無此情事","groups":null},{"title":"下列文件是否指派專任租賃住宅管理人員簽章？1.委託管理契約書2.租賃契約書3.標的現況確認書4.點交證明文件5.租／押金／費用收據6.退還租／押金證明","law":"租賃住宅市場發展及管理條例第 32 條","reasons":["重要文件未指派專任租管人員簽章"],"notes":["檢查標的","未簽章文件","簽章者非專任人員名單"],"reverse":false,"extra":"","groups":null},{"title":"是否於營業處所明顯之處及其網站揭示下列文件資訊？1.租賃住宅服務業／分設營業處所登記證2.同業公會會員證書3.租賃住宅管理人員證書4.代管費用收取基準及方式","law":"租賃住宅市場發展及管理條例第 33 條","reasons":["營業處所或網站未揭示登記證、公會會員證書及租管人員證書","營業處所或網站未揭示代管費用收取基準及方式"],"notes":["處所","處所未揭示文件","網站","網站未揭示資訊","網址","代管費計算方式"],"reverse":false,"extra":"","groups":["營業處所是否揭示前三項證書資訊？","網站是否揭示前三項證書資訊及代管費用收取基準、方式？"]},{"title":"是否於廣告、市招及名片明顯處標明加盟店？","law":"租賃住宅市場發展及管理條例施行細則第 26 條","reasons":["未於廣告、市招及名片明顯處標明加盟店"],"notes":[],"reverse":false,"extra":"無加盟","groups":null},{"title":"訂約之日起 30 日內是否報送代管、包租、轉租租賃住宅案件之相關資訊？","law":"租賃住宅市場發展及管理條例第 34 條","reasons":["未依限報送租賃住宅案件相關資訊"],"notes":["檢查標的"],"reverse":false,"extra":"","groups":null},{"title":"配合業務檢查","law":"租賃住宅市場發展及管理條例第 35 條","reasons":["規避、妨礙或拒絕業務檢查"],"notes":[],"reverse":true,"extra":"","groups":null},{"title":"其他","law":"無","reasons":["有複委託情形","未張貼合法租服業辨識標誌","其他"],"notes":[],"reverse":false,"extra":"","groups":null}];
+const NUM=["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八"];
+const CITY=["臺北市","新北市","桃園市","臺中市","臺南市","高雄市","基隆市","新竹市","嘉義市","新竹縣","苗栗縣","彰化縣","南投縣","雲林縣","嘉義縣","屏東縣","宜蘭縣","花蓮縣","臺東縣","澎湖縣","金門縣","連江縣"];
+const DIST={"臺北市":["中正區","大同區","中山區","松山區","大安區","萬華區","信義區","士林區","北投區","內湖區","南港區","文山區"],"新北市":["板橋區","三重區","中和區","永和區","新莊區","新店區","樹林區","鶯歌區","三峽區","淡水區","汐止區","瑞芳區","土城區","林口區","五股區","泰山區","八里區","深坑區","石碇區","坪林區","三芝區","石門區","金山區","萬里區","烏來區"],"桃園市":["桃園區","中壢區","平鎮區","八德區","楊梅區","蘆竹區","大溪區","龍潭區","龜山區","大園區","觀音區","新屋區","復興區"],"臺中市":["中區","東區","南區","西區","北區","西屯區","南屯區","北屯區","豐原區","大里區","太平區","清水區"],"臺南市":["中西區","東區","南區","北區","安平區","安南區","永康區","新營區"],"高雄市":["楠梓區","左營區","鼓山區","三民區","前金區","苓雅區","新興區","鳳山區","小港區","前鎮區"]};
+const REPORTS=[["J301","業檢檢查用報表"],["J3101","家數統計檢查用報表"],["J302","消保績效統計報表"],["J303","消保績效不合格原因統計表（按縣市）"],["J304","消保績效不合格原因統計表（直式排序）"]];
+const FULL={J301:"合法租服業業務檢查－檢查用報表",J3101:"合法租服業執業家數統計－檢查用報表",J302:"合法租服業業務檢查－消保績效統計報表",J303:"合法租服業業務檢查－消保績效不合格原因統計表（按縣市）",J304:"合法租服業業務檢查－消保績效不合格原因統計表（直式排序）"};
+const pad=n=>String(n).padStart(2,"0"), now=new Date(), YEAR=now.getFullYear()-1911;
+const today=YEAR+"/"+pad(now.getMonth()+1)+"/"+pad(now.getDate());
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=v=>JSON.parse(JSON.stringify(v));
+function blank(){return {id:"",year:YEAR,serial:"",date:today,time:pad(now.getHours())+":"+pad(now.getMinutes()),inspector:"",partner:"",company:"",branch:"",city:role==="all"?"":role,dist:"",address:"",business:"",items:[],register:举报Dummy(),report:"",dispute:"",answers:Q.map(()=>({})),penalty:"",penaltyReason:"",penaltyDate:"",amount:"",noPenalty:"",improved:"",revoked:"",signName:"",signTitle:"",signature:"",phone:"",fax:"",email:"",status:"草稿"}}
+function 举报Dummy(){return []}
+function seed(){let j3=[],j31=[];let names=["和居租賃住宅服務有限公司","安家租賃住宅服務有限公司","好寓住宅服務有限公司","樂居租賃服務有限公司","信安租服有限公司","青禾住宅服務有限公司"];for(let i=0;i<12;i++){let f=blank();f.id=YEAR+"J3"+String(i+1).padStart(5,"0");f.serial=String(i+1);f.city=CITY[i%3];f.dist=DIST[f.city][i%3];f.address="民生路"+(i+10)+"號";f.company=names[i%6];f.inspector="陳檢查員";f.partner="林會同人員";f.business="營業中";f.items=["代管","包租"];f.register=["已領租賃住宅服務業登記證"];f.report=i%4===0?"是":"否";f.dispute=i%5===0?"是":"否";f.date=YEAR+"/0"+(1+Math.floor(i/3))+"/"+pad(5+i);f.answers=Q.map((q,k)=>({result:k===17?"合格":q.reverse?"否":q.extra==="無此情事"?"無此情事":"是",result2:k===13?"是":"",reasons:[],notes:{}}));let bad=[2,4,7,9].includes(i);if(bad){let k=[1,6,13,17][i%4];f.answers[k].result=k===17?"不合格":k===16?"是":"否";f.answers[k].reasons=Q[k].reasons.slice(0, k===13?2:1);if(k===13)f.answers[k].result2="否";f.penalty=i%2?"不裁罰":"裁罰";f.amount="30000";f.penaltyDate=f.date;f.penaltyReason="未依規定辦理";f.noPenalty="已限期改善";f.improved=i===2?"是":"否";f.revoked="否"}f.status=i===11?"草稿":bad?"不合格":"合格";j3.push(f)}for(let c=0;c<3;c++)for(let q=1;q<=3;q++)j31.push({id:YEAR+"J31"+String(c*3+q).padStart(5,"0"),city:CITY[c],year:YEAR,quarter:q,count:1100+c*320+q*35});function enrich(j3){
+ for(let i=0;i<j3.length;i++){
+  let f=j3[i];f.answers.forEach((a,k)=>{
+   a.notes=a.notes||{};
+   Q[k].notes.forEach(n=>{
+    let values={"檢查標的":"租賃住宅服務契約（範例）","未變更許可項目":"營業地址","未變更登記項目":"分設營業處所地址","已備查人數":"3","未備查專任人數":"0","未備查兼任人數":"0","未具資格人員名單":"無","同時受僱2家以上業者之專任人員名單":"無","租賃住宅管理人員到職或異動未備查名單":i===9?"範例人員甲":"無","未簽章文件":"委託管理契約書","簽章者非專任人員名單":"無","處所":"營業處所","處所未揭示文件":"租管人員證書","網站":"業者網站","網站未揭示資訊":"代管費用收取方式","網址":"https://example.com","代管費計算方式":"依契約約定"};
+    a.notes[n]=values[n]||"範例檢查資料";
+   });
+  });
+ }
+ if(j3[7]){j3[7].otherTopic18="租賃服務資訊揭示";j3[7].answers[17].reasons=["其他"];j3[7].answers[17].other="現場未提供完整服務資訊"}
+}
+ enrich(j3);return {j3,j31}}
+let role="all",db;try{db=JSON.parse(localStorage.getItem("landJ3PrototypeV1"))||seed()}catch(e){db=seed()}
+function save(){try{localStorage.setItem("landJ3PrototypeV1",JSON.stringify(db))}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間")}}
+let page="J3",editing=null,filter={},applied={},sigCtx=null,sigDrawing=false;
+const main=document.getElementById("main"),side=document.getElementById("side");
+function toast(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",2500)}
+function confirmBox(title,msg,fn){let d=document.getElementById("dialog");document.getElementById("dtitle").textContent=title;document.getElementById("dtext").textContent=msg;document.getElementById("dok").onclick=()=>{d.close();fn()};document.getElementById("dcancel").onclick=()=>d.close();d.showModal()}
+function nav(){let items=[["J3","J3 合法租服業業務檢查"],["J31","J31 租服業登記執業家數統計"]];side.innerHTML='<div class="sidecaption">租服業業務檢查及統計</div>'+items.map(([id,n])=>'<button class="nav '+(page===id||page===id+"form"?"active":"")+'" data-go="'+id+'">'+n+'</button>').join("")+'<div class="navhead">　統計報表</div><div class="subnav">'+REPORTS.map(([id,n])=>'<button class="nav '+(page===id?"active":"")+'" data-go="'+id+'">'+id+' '+n+'</button>').join("")+'</div>'}
+function go(p){page=p;filter={};applied={};editing=null;render();window.scrollTo(0,0);if(innerWidth<=640)document.body.classList.add("collapsed")}
+function head(title,actions=""){return '<div class="crumb">租服業業務檢查及統計　›　'+esc(title)+'</div><div class="pagehead"><h1>'+esc(title)+'</h1><div class="actions">'+actions+'</div></div>'}
+function btn(t,action,cls=""){return '<button type="button" class="'+cls+'" data-action="'+action+'">'+t+'</button>'}
+function opts(arr,val){return arr.map(x=>{let v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return '<option value="'+esc(v)+'" '+(String(v)===String(val)?"selected":"")+'>'+esc(l)+'</option>'}).join("")}
+function sel(id,arr,val){return '<select id="'+id+'" name="'+id+'">'+opts(arr,val)+'</select>'}
+function fld(label,id,html){return '<label class="field" for="'+id+'"><span>'+esc(label)+'</span>'+html+'</label>'}
+function input(id,val,type="text",extra=""){return '<input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(["date","penaltyDate","start","end"].includes(id)?formatRoc(val):val)+'" '+extra+'>'}
+function radio(id,arr,val){return '<div class="choices">'+arr.map(x=>'<label class="choice"><input type="radio" name="'+id+'" value="'+esc(x)+'" '+(x===val?"checked":"")+'> '+esc(x)+'</label>').join("")+'</div>'}
+function checks(id,arr,vals){return '<div class="choices">'+arr.map(x=>'<label class="choice"><input type="checkbox" name="'+id+'" value="'+esc(x)+'" '+((vals||[]).includes(x)?"checked":"")+'> '+esc(x)+'</label>').join("")+'</div>'}
+function cityField(id,val){return fld("縣市",id,sel(id,role==="all"?[["","全部"],...CITY]:[role],val|| (role==="all"?"":role)))}
+function years(){let y=new Set([YEAR,YEAR-1,YEAR-2,...db.j3.map(x=>+x.year),...db.j31.map(x=>+x.year)]);return [...y].sort((a,b)=>b-a).map(n=>[n,n+"年"])}
+function badge(s){return '<span class="badge '+(s==="合格"?"ok":s==="不合格"?"bad":"")+'">'+esc(s)+'</span>'}
+function scope(x){return role==="all"||x.city===role}
+function follow(x){return x.status==="草稿"?"草稿":x.status==="合格"?"合格":x.penalty==="裁罰"?"裁罰完畢結案":x.penalty==="不裁罰"?"未裁罰":"查處中"}
+function list(){let j=page==="J31",title=j?"J31 租服業登記執業家數統計":"J3 合法租服業業務檢查";let f=filter;
+main.innerHTML=head(title,btn("批次匯入","import","")+btn("＋ 新增表單","new",""))+
+'<section class="panel filters">'+(role==="all"?cityField("city",f.city):"")+fld("系統編號","id",input("id",f.id||""))+
+(j?fld("報送年度","year",sel("year",[["","全部"],...years()],f.year??YEAR))+fld("季度","quarter",sel("quarter",[["","全部"],...[1,2,3,4].map(n=>[n,"第"+n+"季"])],f.quarter||"")):
+fld("日期起日（民國）","start",input("start",f.start||"","text",'placeholder="115/01/01"'))+fld("日期迄日（民國）","end",input("end",f.end||"","text",'placeholder="115/12/31"'))+fld("業者名稱","company",input("company",f.company||""))+
+fld("查核結果","status",sel("status",[["","全部"],"草稿","合格","不合格"],f.status||""))+fld("追蹤進度","progress",sel("progress",[["","全部"],"草稿","查處中","合格","裁罰完畢結案","未裁罰"],f.progress||"")))+
+'<div class="buttons">'+btn("查詢","search","primary")+btn("清空","clear","danger")+'</div></section><div id="listResults"></div>';drawList()}
+function drawList(){let j=page==="J31",f=applied;let rows=(j?db.j31:db.j3).filter(x=>scope(x)&&(!f.city||x.city===f.city)&&(!f.id||x.id.includes(f.id))&&(!f.company||x.company?.includes(f.company)||x.branch?.includes(f.company))&&(!f.status||x.status===f.status)&&(!f.progress||follow(x)===f.progress)&&(!f.year||String(x.year)===f.year)&&(!f.quarter||String(x.quarter)===f.quarter)&&(!f.start||dateKey(x.date)>=dateKey(f.start))&&(!f.end||dateKey(x.date)<=dateKey(f.end)));
+let headers=j?["系統編號","縣市","報送年度","季度","登記執業家數","操作"]:["系統編號","縣市","日期","業者名稱","查核結果","追蹤進度","操作"];
+let body=rows.map(x=>[...(j?[x.id,x.city,x.year+"年","第"+x.quarter+"季",x.count+" 家"]:[x.id,x.city,formatRoc(x.date),x.company+(x.branch?"／"+x.branch:""),badge(x.status),badge(follow(x))])].map((v,i)=>'<td>'+(!j&&i>=4?v:esc(v))+'</td>').join("")+'<td><div class="actions"><button class="small success" data-edit="'+esc(x.id)+'">編輯</button><button class="small danger" data-delete="'+esc(x.id)+'">刪除</button></div></td>').join("");
+document.getElementById("listResults").innerHTML='<div class="hint">共 '+rows.length+' 筆案件</div><div class="tablebox"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+ (body||'<tr><td colspan="'+headers.length+'" class="empty">查無資料</td></tr>')+'</tbody></table></div>'}
+function rocParts(s){let m=String(s||"").trim().match(/^(\d{2,3})(?:[\/.-](\d{1,2})[\/.-](\d{1,2})|年(\d{1,2})月(\d{1,2})日)$/);return m?[+m[1],+(m[2]||m[4]),+(m[3]||m[5])]:null}
+function formatRoc(s){let p=rocParts(s);return p?p[0]+"年"+p[1]+"月"+p[2]+"日":s||""}
+function dateKey(s){let p=rocParts(s);return p?p[0]*10000+p[1]*100+p[2]:0}
+function validDate(s){let p=rocParts(s);if(!p)return false;let d=new Date(p[0]+1911,p[1]-1,p[2]);return d.getFullYear()===p[0]+1911&&d.getMonth()===p[1]-1&&d.getDate()===p[2]}
+function openForm(j,id){editing=id||null;page=j?"J31form":"J3form";let existing=(j?db.j31:db.j3).find(x=>x.id===id);draft=existing?clone(existing):j?{year:YEAR,quarter:1,count:"",city:role==="all"?"":role,id:""}:blank();if(!j&&!draft.serial)draft.year=YEAR;renderForm();window.scrollTo(0,0)}
+let draft=null;
+function searchable(id,values,value){return '<div class="searchselect"><input id="'+id+'" name="'+id+'" value="'+esc(value)+'" autocomplete="off" data-searchselect="'+id+'"><div class="searchpop" id="pop-'+id+'" hidden></div></div>'}
+function renderForm(){let j=page==="J31form",f=draft;main.innerHTML=head(j?"J31 租服業登記執業家數統計表單":"J3 合法租賃住宅服務業業務檢查紀錄表")+
+'<form id="entryForm" class="formwrap" novalidate>'+(j?'<section class="panel basic"><h2>截至本季登記執業家數</h2>'+fld("報送年度","year",sel("year",years(),f.year))+fld("季度","quarter",sel("quarter",[1,2,3,4].map(n=>[n,"第"+n+"季"]),f.quarter))+fld("登記執業家數（家）","count",input("count",f.count,"number",'min="0" step="1"'))+'</section>':
+'<section class="panel"><h2>壹、基本資料</h2><div class="basic">'+
+'<div class="field">編號<div class="inline"><div style="width:95px">'+input("year",f.year,"text")+'</div>年度第<div style="width:105px">'+input("serial",f.serial,"number",'min="1"')+'</div>號</div></div>'+
+fld("檢查日期（民國）","date",input("date",f.date,"text",'placeholder="115/12/15"'))+fld("檢查時間","time",input("time",f.time,"time"))+
+fld("檢查人員","inspector",input("inspector",f.inspector))+fld("會同人員","partner",input("partner",f.partner))+
+'<div class="field">受檢對象'+fld("公司","company",input("company",f.company))+fld("分設營業處所","branch",input("branch",f.branch))+'</div>'+
+'<div class="field">營業地址'+fld("縣市","city",searchable("city",CITY,f.city))+fld("行政區","dist",searchable("dist",DIST[f.city]||[],f.dist))+fld("路段地址","address",input("address",f.address))+'</div>'+
+'<div class="field">營業情形'+radio("business",["營業中","未營業","停業中"],f.business)+'</div><div class="field">經營項目'+checks("items",["代管","包租"],f.items)+'</div><div class="field">設立登記情形'+checks("register",["已領租賃住宅服務業登記證","已領分設營業處所登記證","已完成分設營業處所登記"],f.register)+'</div>'+
+'<div class="field">是否為檢舉案件'+radio("report",["是","否"],f.report)+'</div><div class="field">是否為消費爭議案件'+radio("dispute",["是","否"],f.dispute)+'</div></div></section>'+
+'<section class="panel"><h2>貳、檢查內容</h2><p class="hint">依各題勾選檢查結果，選擇不合格後可填寫不合格情形。</p><div id="questions"></div></section>'+
+'<section class="panel follow" id="follow"></section><section class="panel"><h2>肆、業者具結</h2><p>前列檢查項目、結果及紀錄與事實相符，檢查人員執行檢查時，並無不法行為，特此具結。</p><div class="basic">'+
+fld("姓名","signName",input("signName",f.signName))+'<div class="field">職稱'+radio("signTitle",["負責人","現場工作人員"],f.signTitle)+'</div><div class="field">具結人簽章<canvas id="signature" class="sig" width="480" height="170"></canvas>'+btn("清除簽章","clearSig","small muted")+'</div>'+
+fld("連絡電話","phone",input("phone",f.phone))+fld("傳真","fax",input("fax",f.fax))+fld("信箱","email",input("email",f.email,"email"))+'</div></section>')+
+'<div class="footerbuttons">'+btn("返回","back","muted")+(j?"":btn("暫存","draft","muted"))+btn("表單送出","submit","success")+'</div></form>';
+if(!j){drawQuestions();drawFollow();initSignature();initSearch()} }
+function bad(q,a){return a.result==="不合格"||a.result===(q.reverse?"是":"否")||(q.groups&&a.result2==="否")}
+function overall(){if(Q.some((q,i)=>bad(q,draft.answers[i]||{})))return "不合格";return Q.every((q,i)=>draft.answers[i]?.result&&(!q.groups||draft.answers[i]?.result2))?"合格":"草稿"}
+function drawQuestions(){document.getElementById("questions").innerHTML=Q.map((q,i)=>{let a=draft.answers[i]||{},choices=["是","否",...(q.extra?[q.extra]:[])];if(i===17)choices=["合格","不合格"];return '<div class="question"><h3>'+NUM[i]+'、'+esc(q.title)+'</h3>'+
+(q.groups?q.groups.map((g,k)=>'<div class="field">'+esc(g)+radio("q"+i+(k?"b":""),choices,k?a.result2:a.result)+'</div>').join(""):'<div class="field">檢查結果'+radio("q"+i,choices,a.result)+'</div>')+
+'<div id="reason'+i+'">'+reasonHtml(i)+'</div>'+
+(q.notes.length?'<div class="field">備註'+q.notes.map((n,k)=>fld(n,"n"+i+"_"+k,'<input id="n'+i+'_'+k+'" name="n'+i+'_'+k+'" value="'+esc(a.notes?.[n]||"")+'">')).join("")+'</div>':"")+
+(q.law&&q.law!=="無"?'<div class="law">依據：'+esc(q.law)+'</div>':"")+'</div>'}).join("")}
+function reasonHtml(i){let q=Q[i],a=draft.answers[i]||{};if(!bad(q,a))return "";return '<div class="reason"><b>不合格情形</b>'+q.reasons.map((r,k)=>'<label class="choice"><input type="checkbox" name="r'+i+'" value="'+esc(r)+'" '+((a.reasons||[]).includes(r)?"checked":"")+ (q.reasons.length===1?" disabled":"")+'> '+esc(r)+'</label>').join("")+(i===17&&(a.reasons||[]).includes("其他")?fld("其他說明","other17",input("other17",a.other||"")):"")+'</div>'}
+function drawFollow(){let el=document.getElementById("follow");if(!el)return;let f=draft;el.innerHTML='<h2>參、查核結果</h2><p class="notice">整體查核結果　'+badge(overall())+'</p>'+(overall()==="不合格"?
+'<h3>不合格後續處理</h3><div class="field">裁罰情形'+radio("penalty",["裁罰","不裁罰"],f.penalty)+'</div>'+
+(f.penalty==="裁罰"?fld("裁罰事由","penaltyReason",input("penaltyReason",f.penaltyReason))+fld("裁罰日期（民國）","penaltyDate",input("penaltyDate",f.penaltyDate))+fld("裁罰金額","amount",input("amount",f.amount,"number",'min="0"')):f.penalty==="不裁罰"?fld("不裁罰原因","noPenalty",input("noPenalty",f.noPenalty)):"")+
+'<div class="field">是否輔導改善完畢'+radio("improved",["是","否"],f.improved)+'</div><div class="field">是否廢止許可或廢止登記'+radio("revoked",["是","否"],f.revoked)+'</div>':"")}
+function initSignature(){let c=document.getElementById("signature");if(!c)return;sigCtx=c.getContext("2d");sigCtx.lineWidth=2;sigCtx.lineCap="round";sigCtx.strokeStyle="#18324b";if(draft.signature){let im=new Image();im.onload=()=>sigCtx?.drawImage(im,0,0);im.src=draft.signature}function pos(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);sigDrawing=true;let [x,y]=pos(e);sigCtx.beginPath();sigCtx.moveTo(x,y);sigCtx.lineTo(x+.1,y+.1);sigCtx.stroke()};c.onpointermove=e=>{if(!sigDrawing)return;let [x,y]=pos(e);sigCtx.lineTo(x,y);sigCtx.stroke()};c.onpointerup=c.onpointercancel=()=>{if(sigDrawing){draft.signature=c.toDataURL();sigDrawing=false}}}
+function initSearch(){for(let id of ["city","dist"]){let el=document.getElementById(id),pop=document.getElementById("pop-"+id);if(!el||!pop)continue;let show=()=>{let arr=id==="city"?(role==="all"?CITY:[role]):(DIST[draft.city]||[]);let term=el.value===draft[id]?"":el.value;pop.innerHTML=arr.filter(x=>x.includes(term)).map(x=>'<button type="button" data-pick="'+esc(x)+'" data-for="'+id+'">'+esc(x)+'</button>').join("")||'<div class="hint">無符合項目</div>';pop.hidden=false};el.onfocus=show;el.oninput=show;el.onblur=()=>setTimeout(()=>pop.hidden=true,160)}}
+function collect(){let form=document.getElementById("entryForm");if(!form)return;let fd=new FormData(form);for(let [k,v] of fd){if(/^q\d+b?$|^r\d+$|^n\d+_\d+$|^other17$/.test(k))continue;if(k==="items"||k==="register")continue;draft[k]=v}if(page==="J3form"){draft.items=fd.getAll("items");draft.register=fd.getAll("register");Q.forEach((q,i)=>{let a=draft.answers[i]||{};a.result=fd.get("q"+i)||"";if(q.groups)a.result2=fd.get("q"+i+"b")||"";if(bad(q,a)){a.reasons=q.reasons.length===1?[q.reasons[0]]:fd.getAll("r"+i)}else a.reasons=[];a.notes={};q.notes.forEach((n,k)=>a.notes[n]=fd.get("n"+i+"_"+k)||"");if(i===17)a.other=fd.get("other17")??a.other??"";draft.answers[i]=a})}}
+function submitForm(isDraft){collect();let j=page==="J31form",f=draft;if(!isDraft){if(j){if(!CITY.includes(f.city)||!scope(f)||f.count===""||!Number.isInteger(+f.count)||+f.count<0){toast("請選擇縣市並填寫非負整數家數");return}if(db.j31.some(x=>x.id!==editing&&x.city===f.city&&+x.year===+f.year&&+x.quarter===+f.quarter)){toast("該年度及季度已有登記執業家數資料，請至案件列表編輯");return}}else{if(!CITY.includes(f.city)||!scope(f)||!f.company||!f.inspector||!validDate(f.date)||Q.some((q,i)=>!f.answers[i]?.result||(q.groups&&!f.answers[i]?.result2))){toast("請完成基本資料、民國日期及全部檢查結果");return}if(Q.some((q,i)=>bad(q,f.answers[i])&&!f.answers[i].reasons?.length)){toast("請勾選不合格情形");return}if(overall()==="不合格"&&(!f.penalty||!f.improved||!f.revoked||(f.penalty==="裁罰"?(!f.penaltyReason||!validDate(f.penaltyDate)||f.amount===""):!f.noPenalty))){toast("請完成不合格後續處理欄位");return}}}
+let arr=j?db.j31:db.j3;if(!editing){let prefix=YEAR+(j?"J31":"J3");let max=Math.max(0,...arr.filter(x=>x.id.startsWith(prefix)).map(x=>+x.id.slice(prefix.length)||0));f.id=prefix+String(max+1).padStart(5,"0");if(!j&&!f.serial)f.serial=String(max+1)}if(!j)f.status=isDraft?"草稿":overall();else f.count=+f.count;let idx=arr.findIndex(x=>x.id===f.id);if(idx>=0)arr[idx]=clone(f);else arr.push(clone(f));save();go(j?"J31":"J3");toast(isDraft?"已暫存":"表單已送出")}
+</script>
+<!-- REPORT_SCRIPT -->
+<script>
+Object.assign(DIST,{"臺中市":["中區","東區","南區","西區","北區","西屯區","南屯區","北屯區","豐原區","東勢區","大甲區","清水區","沙鹿區","梧棲區","后里區","神岡區","潭子區","大雅區","新社區","石岡區","外埔區","大安區","烏日區","大肚區","龍井區","霧峰區","太平區","大里區","和平區"],"臺南市":["中西區","東區","南區","北區","安平區","安南區","永康區","新營區","鹽水區","白河區","麻豆區","佳里區","學甲區","善化區","新化區","官田區","六甲區","下營區","柳營區","後壁區","東山區","大內區","西港區","七股區","將軍區","北門區","玉井區","楠西區","南化區","左鎮區","仁德區","歸仁區","關廟區","龍崎區","山上區","安定區"],"高雄市":["楠梓區","左營區","鼓山區","三民區","前金區","苓雅區","新興區","鳳山區","小港區","前鎮區","旗津區","仁武區","鳥松區","大寮區","林園區","岡山區","路竹區","橋頭區","燕巢區","梓官區","彌陀區","永安區","湖內區","茄萣區","阿蓮區","田寮區","旗山區","美濃區","內門區","杉林區","甲仙區","六龜區","茂林區","桃源區","那瑪夏區"],"基隆市":["仁愛區","信義區","中正區","中山區","安樂區","暖暖區","七堵區"],"新竹市":["東區","北區","香山區"],"嘉義市":["東區","西區"],"新竹縣":["竹北市","竹東鎮","新埔鎮","關西鎮","湖口鄉","新豐鄉","芎林鄉","橫山鄉","北埔鄉","寶山鄉","峨眉鄉","尖石鄉","五峰鄉"],"苗栗縣":["苗栗市","頭份市","竹南鎮","後龍鎮","通霄鎮","苑裡鎮","卓蘭鎮","造橋鄉","西湖鄉","頭屋鄉","公館鄉","銅鑼鄉","三義鄉","大湖鄉","獅潭鄉","三灣鄉","南庄鄉","泰安鄉"],"彰化縣":["彰化市","員林市","和美鎮","鹿港鎮","溪湖鎮","田中鎮","二林鎮","北斗鎮","芬園鄉","花壇鄉","秀水鄉","福興鄉","線西鄉","伸港鄉","埔心鄉","永靖鄉","大村鄉","埔鹽鄉","社頭鄉","二水鄉","大城鄉","芳苑鄉","竹塘鄉","溪州鄉"],"南投縣":["南投市","埔里鎮","草屯鎮","竹山鎮","集集鎮","名間鄉","鹿谷鄉","中寮鄉","魚池鄉","國姓鄉","水里鄉","信義鄉","仁愛鄉"],"雲林縣":["斗六市","斗南鎮","虎尾鎮","西螺鎮","土庫鎮","北港鎮","古坑鄉","大埤鄉","莿桐鄉","林內鄉","二崙鄉","崙背鄉","麥寮鄉","東勢鄉","褒忠鄉","臺西鄉","元長鄉","四湖鄉","口湖鄉","水林鄉"],"嘉義縣":["太保市","朴子市","布袋鎮","大林鎮","民雄鄉","溪口鄉","新港鄉","六腳鄉","東石鄉","義竹鄉","鹿草鄉","水上鄉","中埔鄉","竹崎鄉","梅山鄉","番路鄉","大埔鄉","阿里山鄉"],"屏東縣":["屏東市","潮州鎮","東港鎮","恆春鎮","萬丹鄉","長治鄉","麟洛鄉","九如鄉","里港鄉","鹽埔鄉","高樹鄉","萬巒鄉","內埔鄉","竹田鄉","新埤鄉","枋寮鄉","新園鄉","崁頂鄉","林邊鄉","南州鄉","佳冬鄉","琉球鄉","車城鄉","滿州鄉","枋山鄉","三地門鄉","霧臺鄉","瑪家鄉","泰武鄉","來義鄉","春日鄉","獅子鄉","牡丹鄉"],"宜蘭縣":["宜蘭市","羅東鎮","蘇澳鎮","頭城鎮","礁溪鄉","壯圍鄉","員山鄉","冬山鄉","五結鄉","三星鄉","大同鄉","南澳鄉"],"花蓮縣":["花蓮市","鳳林鎮","玉里鎮","新城鄉","吉安鄉","壽豐鄉","光復鄉","豐濱鄉","瑞穗鄉","富里鄉","秀林鄉","萬榮鄉","卓溪鄉"],"臺東縣":["臺東市","成功鎮","關山鎮","長濱鄉","池上鄉","東河鄉","鹿野鄉","卑南鄉","大武鄉","綠島鄉","太麻里鄉","海端鄉","延平鄉","金峰鄉","達仁鄉","蘭嶼鄉"],"澎湖縣":["馬公市","湖西鄉","白沙鄉","西嶼鄉","望安鄉","七美鄉"],"金門縣":["金城鎮","金沙鎮","金湖鎮","金寧鄉","烈嶼鄉","烏坵鄉"],"連江縣":["南竿鄉","北竿鄉","莒光鄉","東引鄉"]});
+function reportRows(id){
+ let f=applied,year=+(f.year||YEAR),city=role==="all"?(f.city||""):role;
+ let j3=db.j3.filter(x=>scope(x)&&(!city||x.city===city)&&x.status!=="草稿"&&+(dateKey(x.date)/10000|0)===year);
+ let j31=db.j31.filter(x=>scope(x)&&(!city||x.city===city)&&+x.year===year);
+ let cities=city?[city]:CITY;
+ let reasons=Q.flatMap((q,i)=>q.reasons.map(r=>({i,r})));
+ let reasonCount=(rows,reason)=>rows.filter(x=>(x.answers?.[reason.i]?.reasons||[]).includes(reason.r)).length;
+ let pct=(a,b)=>b?+(100*a/b).toFixed(2):0;
+ let latest=c=>j31.filter(x=>x.city===c).sort((a,b)=>b.quarter-a.quarter)[0]?.count||0;
+ let group=rows=>{let bads=rows.filter(x=>x.status==="不合格");return {rows,bads}};
+ let rank=arr=>arr.map(n=>n===0?0:1+arr.filter(m=>m>n).length);
+ if(id==="J301"){
+  let h=["序號","系統編號","檢查日期","檢查縣市","受檢對象－公司","受檢對象－分設營業處所","營業地址","檢查人員","會同人員","營業情形","經營項目","設立登記情形","是否為檢舉案件","是否為消費爭議案件"];
+  Q.forEach((q,i)=>{let p=NUM[i]+"、";h.push(p+"檢查結果");if(q.groups)h.push(p+"網站檢查結果");h.push(p+"不合格情形");q.notes.forEach(n=>h.push(p+n));if(i===17)h.push(p+"其他題目說明")});
+  h.push("查核結果","裁罰情形","裁罰事由","裁罰日期","裁罰金額","不裁罰原因","是否輔導改善完畢","是否廢止許可或廢止登記");
+  let rows=j3.map((x,k)=>{let r=[k+1,x.id,formatRoc(x.date),x.city,x.company,x.branch,[x.city,x.dist,x.address].join(""),x.inspector,x.partner,x.business,(x.items||[]).join("、"),(x.register||[]).join("、"),x.report,x.dispute];Q.forEach((q,i)=>{let a=x.answers[i]||{};r.push(a.result);if(q.groups)r.push(a.result2);r.push((a.reasons||[]).map(s=>s==="其他"&&a.other?s+"："+a.other:s).join("、"));q.notes.forEach(n=>r.push(a.notes?.[n]||""));if(i===17)r.push(x.otherTopic18||"")});r.push(x.status,x.penalty,x.penaltyReason,formatRoc(x.penaltyDate),x.penalty==="裁罰"?+x.amount:"",x.noPenalty,x.improved,x.revoked);return r});return {h,rows};
+ }
+ if(id==="J3101")return {h:["序號","系統編號","縣市","報送年度","季度","登記執業家數"],rows:j31.map((x,i)=>[i+1,x.id,x.city,x.year+"年","第"+x.quarter+"季",x.count])};
+ if(id==="J302"){
+  let h=["縣市","1.檢舉件數","2.業務檢查件數(含檢舉及自主)","3.開業家數","4.稽查占開業比例(%)","5.符合件數","6.符合件數比例(%)","7.不符件數*續填原因表","8.不符比例(%)","9.輔導改善家數","10.輔導改善家數比例(%)","11.處罰件數","12.處罰金額"];
+  let calc=(label,cs)=>{let rr=j3.filter(x=>cs.includes(x.city)),n=rr.length,b=rr.filter(x=>x.status==="不合格"),ok=rr.filter(x=>x.status==="合格").length,imp=b.filter(x=>x.improved==="是").length,pen=b.filter(x=>x.penalty==="裁罰"),count=cs.reduce((s,c)=>s+latest(c),0);return [label,rr.filter(x=>x.report==="是").length,n,count,pct(n,count),ok,pct(ok,n),b.length,pct(b.length,n),imp,pct(imp,b.length),pen.length,pen.reduce((s,x)=>s+(+x.amount||0),0)]};
+  return {h,rows:[...(city?[]:[calc("全國合計",cities),calc("六都合計",CITY.slice(0,6))]),...cities.map(c=>calc(c,[c]))]};
+ }
+ let bads=j3.filter(x=>x.status==="不合格"),counts=reasons.map(r=>reasonCount(bads,r)),ranks=rank(counts);
+ if(id==="J303"){
+  let h=["縣市／統計項目","不符件數",...reasons.map(x=>x.r)];
+  let calc=(label,cs)=>{let b=bads.filter(x=>cs.includes(x.city));return [label,b.length,...reasons.map(r=>reasonCount(b,r))]};
+  let rows=city?[calc(city,[city])]:[calc("全國合計",cities),calc("六都合計",CITY.slice(0,6)),["全國合計百分比",bads.length?100:0,...counts.map(n=>pct(n,bads.length))],["全國排序","",...ranks],...cities.map(c=>calc(c,[c]))];return {h,rows};
+ }
+ let rows=reasons.map((r,i)=>[r.r,counts[i],pct(counts[i],bads.length),ranks[i]]),top=rows.filter(r=>r[3]>0&&r[3]<=5).sort((a,b)=>a[3]-b[3]);
+ return {h:["不合格原因","不符件數","百分比(%)","排序"],rows:[["合計",bads.length,bads.length?100:0,""],...rows],topH:["前五名（序號）","不合格原因","不符件數","百分比(%)"],top:top.map(r=>[r[3],r[0],r[1],r[2]])};
+}
+function table(h,rows,report=false){return '<div class="tablebox"><table class="'+(report?"reporttable":"")+'"><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+(rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")||'<tr><td class="empty" colspan="'+h.length+'">查無資料</td></tr>')+'</tbody></table></div>'}
+function reportPage(){let f=filter;main.innerHTML=head(page+" "+FULL[page])+'<section class="panel"><div class="filters">'+(role==="all"?cityField("city",f.city):"")+fld("稽查年度（民國）","year",sel("year",years(),f.year||YEAR))+'</div><div class="buttons">'+btn("查詢","search","primary")+btn("匯出 Excel","export","export")+'</div></section><div id="reportResults"></div>';drawReport()}
+function drawReport(){let data=reportRows(page),city=role==="all"?(applied.city||"全國"):role,year=applied.year||YEAR,d=new Date();let results=data.top?'<div class="rankgrid"><div><h3>全部不合格原因</h3>'+table(data.h,data.rows,true)+'</div><div><h3>不合格原因前五名</h3>'+table(data.topH,data.top,true)+'</div></div>':table(data.h,data.rows,true);document.getElementById("reportResults").innerHTML='<div class="reporthead">'+esc(page+" "+FULL[page]+"－"+city+" "+year+"年")+'　<span class="hint">產製時間 '+esc(formatRoc((d.getFullYear()-1911)+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate()))+" "+pad(d.getHours())+":"+pad(d.getMinutes()))+'</span></div>'+results}
+const xml=v=>String(v??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+function crc32(bytes){let c=0xffffffff;for(let b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+function zip(files){let enc=new TextEncoder(),parts=[],central=[],offset=0;const hdr=(len)=>{let b=new Uint8Array(len);return [b,new DataView(b.buffer)]};for(let [name,str] of Object.entries(files)){let n=enc.encode(name),b=enc.encode(str),crc=crc32(b),[l,v]=hdr(30+n.length);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,b.length,true);v.setUint32(22,b.length,true);v.setUint16(26,n.length,true);l.set(n,30);parts.push(l,b);let [c,w]=hdr(46+n.length);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint32(16,crc,true);w.setUint32(20,b.length,true);w.setUint32(24,b.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);c.set(n,46);central.push(c);offset+=l.length+b.length}let size=central.reduce((s,b)=>s+b.length,0),[end,e]=hdr(22);e.setUint32(0,0x06054b50,true);e.setUint16(8,central.length,true);e.setUint16(10,central.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+function col(i){let s="";for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s}
+function xlsx(sheets){let ns="http://schemas.openxmlformats.org/spreadsheetml/2006/main",rel="http://schemas.openxmlformats.org/officeDocument/2006/relationships",files={"[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>',"_rels/.rels":'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',"xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets></workbook>',"xl/_rels/workbook.xml.rels":'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'</Relationships>'};
+ sheets.forEach((s,i)=>{let rows=s.rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>typeof v==="number"?'<c r="'+col(ci)+(ri+1)+'"><v>'+v+'</v></c>':'<c r="'+col(ci)+(ri+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>').join("")+'</row>').join("");files["xl/worksheets/sheet"+(i+1)+".xml"]='<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="'+ns+'"><sheetData>'+rows+'</sheetData></worksheet>'});return zip(files)}
+function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportReport(){let d=reportRows(page),s=[{name:page,rows:[d.h,...d.rows]}];if(d.top)s.push({name:"前五名",rows:[d.topH,...d.top]});download(xlsx(s),page+"_"+(applied.year||YEAR)+".xlsx");toast("已產製 Excel")}
+function importPanel(){let j=page==="J31";main.innerHTML=head((j?"J31":"J3")+" 批次匯入")+'<section class="panel"><h2>匯入表單</h2><p class="notice">請先下載範本，依欄位填寫後選擇 Excel 檔案。匯入僅寫入此瀏覽器的雛型資料。</p><div class="buttons">'+btn("下載 Excel 範本","template","export")+'</div><p><input type="file" id="importFile" accept=".xlsx"></p><div id="importResult"></div><div class="buttons">'+btn("返回","backImport","muted")+btn("確認匯入","doImport","success")+'</div></section>';nav();pendingImport=null}
+let pendingImport=null;
+function templateRows(){return page==="J31import"?[["縣市","報送年度","季度","登記執業家數"],["臺北市",YEAR,1,1200]]:[["縣市","檢查日期","公司","檢查人員","是否為檢舉案件","是否為消費爭議案件"],["臺北市",today,"範例租賃服務有限公司","王檢查員","否","否"]]}
+async function unzipXlsx(file){let b=new Uint8Array(await file.arrayBuffer()),v=new DataView(b.buffer),dec=new TextDecoder(),end=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){end=i;break}if(end<0)throw Error("檔案格式錯誤");let pos=v.getUint32(end+16,true),files={};for(let k=0;k<v.getUint16(end+10,true);k++){if(v.getUint32(pos,true)!==0x02014b50)throw Error("檔案格式錯誤");let method=v.getUint16(pos+10,true),size=v.getUint32(pos+20,true),nl=v.getUint16(pos+28,true),ex=v.getUint16(pos+30,true),cm=v.getUint16(pos+32,true),off=v.getUint32(pos+42,true),name=dec.decode(b.slice(pos+46,pos+46+nl));if(name==="xl/worksheets/sheet1.xml"||name==="xl/sharedStrings.xml"){let start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),data=b.slice(start,start+size);if(method===8){let stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));data=new Uint8Array(await new Response(stream).arrayBuffer())}else if(method!==0)throw Error("不支援的壓縮格式");files[name]=dec.decode(data)}pos+=46+nl+ex+cm}
+ let parser=new DOMParser(),parse=s=>parser.parseFromString(s||"","application/xml"),shared=[...parse(files["xl/sharedStrings.xml"]).getElementsByTagName("si")].map(x=>x.textContent),sheet=parse(files["xl/worksheets/sheet1.xml"]);return [...sheet.getElementsByTagName("row")].map(row=>{let a=[];for(let c of row.getElementsByTagName("c")){let colref=(c.getAttribute("r")||"A").match(/^[A-Z]+/)[0],i=0;for(let ch of colref)i=i*26+ch.charCodeAt(0)-64;let t=c.getAttribute("t"),val=c.getElementsByTagName("v")[0]?.textContent||"";a[i-1]=t==="s"?shared[+val]||"":t==="inlineStr"?c.textContent:val}return a})}
+async function readImport(file){pendingImport=null;let el=document.getElementById("importResult");if(!file||!el)return;try{let rows=await unzipXlsx(file),expected=templateRows()[0],j=page==="J31import",valid=[],errors=[];if(expected.some((v,i)=>rows[0]?.[i]!==v))throw Error("欄位名稱與範本不符");for(let i=1;i<rows.length;i++){let r=rows[i];if(!r.some(Boolean))continue;let c=r[0];if(!CITY.includes(c)||!scope({city:c})){errors.push("第 "+(i+1)+" 列縣市或權限不符");continue}if(j){let y=+r[1],q=+r[2],n=+r[3];if(!Number.isInteger(y)||![1,2,3,4].includes(q)||r[3]===""||r[3]==null||!Number.isInteger(n)||n<0||[...db.j31,...valid].some(x=>x.city===c&&+x.year===y&&+x.quarter===q)){errors.push("第 "+(i+1)+" 列資料錯誤或重複");continue}valid.push({city:c,year:y,quarter:q,count:n})}else{if(!validDate(r[1])||!r[2]||!r[3]||!["是","否"].includes(r[4])||!["是","否"].includes(r[5])){errors.push("第 "+(i+1)+" 列資料錯誤");continue}valid.push({...blank(),city:c,date:r[1],company:r[2],inspector:r[3],report:r[4],dispute:r[5]})}}
+ if(!errors.length)pendingImport=valid;el.innerHTML='<p>'+esc(errors.length?errors.join("；"):"可匯入 "+valid.length+" 筆資料")+'</p>'}catch(e){el.textContent="無法讀取："+e.message}}
+function doImport(){if(!pendingImport?.length){toast("請先選擇有效的範本檔案");return}let j=page==="J31import",arr=j?db.j31:db.j3;for(let x of pendingImport){let p=YEAR+(j?"J31":"J3"),n=Math.max(0,...arr.filter(z=>z.id.startsWith(p)).map(z=>+z.id.slice(p.length)||0))+1;x.id=p+String(n).padStart(5,"0");if(!j)x.serial=String(n);arr.push(x)}save();go(j?"J31":"J3");toast("匯入完成")}
+function render(){nav();if(page==="J3"||page==="J31")list();else if(page.endsWith("form"))renderForm();else if(page.endsWith("import"))importPanel();else reportPage()}
+document.getElementById("hamb").onclick=()=>document.body.classList.toggle("collapsed");
+document.getElementById("role").onchange=e=>{role=e.target.value;go(page.startsWith("J31")?"J31":"J3");toast("已切換雛型權限")};
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go){go(b.dataset.go);return}
+ if(b.dataset.pick){let id=b.dataset.for;document.getElementById(id).value=b.dataset.pick;if(id==="city"){let dist=document.getElementById("dist");if(dist)dist.value=""}document.getElementById("pop-"+id).hidden=true;return}
+ if(b.dataset.edit){openForm(page==="J31",b.dataset.edit);nav();return}
+ if(b.dataset.delete){let j=page==="J31",id=b.dataset.delete;confirmBox("刪除案件","確定刪除此筆案件？",()=>{let key=j?"j31":"j3";db[key]=db[key].filter(x=>x.id!==id||!scope(x));save();drawList();toast("已刪除")});return}
+ let a=b.dataset.action;if(!a)return;
+ if(a==="new"){openForm(page==="J31");nav()}
+ else if(a==="search"){let inputs=main.querySelectorAll(".filters input,.filters select");filter={};inputs.forEach(x=>{if(x.name)filter[x.name]=x.value.trim()});if((filter.start&&!validDate(filter.start))||(filter.end&&!validDate(filter.end))||(filter.start&&filter.end&&dateKey(filter.start)>dateKey(filter.end))){toast("請輸入有效的民國日期區間");return}applied=clone(filter);if(REPORTS.some(r=>r[0]===page))drawReport();else drawList()}
+ else if(a==="clear"){filter={};applied={};render()}
+ else if(a==="back"){go(page==="J31form"?"J31":"J3")}
+ else if(a==="draft")submitForm(true);
+ else if(a==="submit")submitForm(false);
+ else if(a==="clearSig"){let c=document.getElementById("signature");c.getContext("2d").clearRect(0,0,c.width,c.height);draft.signature=""}
+ else if(a==="export")toast("匯出功能示意");
+ else if(a==="import"){page=page+"import";render()}
+ else if(a==="backImport")go(page==="J31import"?"J31":"J3");
+ else if(a==="template")download(xlsx([{name:"匯入範本",rows:templateRows()}]),page.replace("import","")+"匯入範本.xlsx");
+ else if(a==="doImport")doImport();
+});
+document.addEventListener("change",e=>{let t=e.target;if(t.id==="importFile"){readImport(t.files[0]);return}if(!page.endsWith("form")||!t.closest("#entryForm"))return;
+ if(page==="J3form"&&(/^q\d+b?$/.test(t.name)||/^r\d+$/.test(t.name)||t.name==="penalty")){collect();if(/^q\d+b?$/.test(t.name)){let i=+t.name.match(/\d+/)[0];if(bad(Q[i],draft.answers[i])&&Q[i].reasons.length===1)draft.answers[i].reasons=[Q[i].reasons[0]];drawQuestions();drawFollow()}else if(/^r\d+$/.test(t.name)){let i=+t.name.slice(1);if(i===17){let el=document.getElementById("reason17");el.innerHTML=reasonHtml(17)}}else drawFollow()}
+ if(t.name==="city"&&page==="J31form")draft.city=t.value;
+});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="entryForm")submitForm(false)});
+if(innerWidth<=640)document.body.classList.add("collapsed");
+render();
+</script>
+<style>
+.casefilter{padding:13px 0 17px;border:0;background:transparent;margin:0}
+.casefilter .filters{grid-template-columns:repeat(6,minmax(110px,1fr));align-items:start;gap:10px}
+.casefilter .buttons{margin-top:17px}.casefilter .buttons button{min-width:150px}
+.casehead .actions{flex:1;justify-content:space-between;max-width:58%;margin-left:auto}
+.casetable{border:0;border-radius:0;background:transparent}.casetable table{font-size:14px}
+.casetable th,.casetable td{border:0;border-bottom:1px solid #cbd5dc;background:transparent;vertical-align:middle;padding:9px 8px}
+.casetable tbody tr:nth-child(even){background:transparent}.casetable th{position:static;font-weight:700}
+.casetable td .actions{gap:6px}.sortbar{display:flex;justify-content:flex-end;margin:12px 0 5px}
+#sortDialog{width:min(650px,95vw);border-radius:10px}.sortrow{display:grid;grid-template-columns:25px minmax(130px,1fr) 110px 32px 32px 32px;gap:6px;align-items:center;margin:9px 0}
+.sortrow button{padding:5px 7px;min-height:32px}.sortrow button:disabled{opacity:.45;cursor:default}.sortfooter{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:18px}
+@media(max-width:1100px){.casefilter .filters{grid-template-columns:repeat(3,minmax(110px,1fr))}}
+@media(max-width:600px){.casefilter .filters{grid-template-columns:repeat(2,minmax(100px,1fr))}.casehead .actions{max-width:100%}.sortrow{grid-template-columns:20px minmax(90px,1fr) 85px 25px 25px 25px}}
+</style>
+<dialog id="sortDialog"><h2>排序設定</h2><p class="hint">可設定多個排序條件，由上而下依序排序（先依第 1 條件，相同再依第 2 條件……）。</p><div id="sortRows"></div><button type="button" id="addSort" class="small muted">＋ 新增排序條件</button><div class="sortfooter"><button type="button" id="clearSort" class="muted">清除排序</button><button type="button" id="cancelSort" class="muted">取消</button><button type="button" id="applySort">套用</button></div></dialog>
+<script>
+const sortFields=[["id","系統編號"],["city","檢查縣市"],["date","檢查日期"],["company","業者名稱"],["status","查核結果"],["progress","追蹤進度"]];
+let activeSort=[{field:"id",dir:"desc"}],tempSort=[];
+const oldList=list,oldDrawList=drawList;
+list=function(){
+ if(page!=="J3")return oldList();
+ main.innerHTML=head("J3 合法租服業業務檢查作業查詢",btn("＋ 批次匯入","import")+btn("＋ 新增表單","new"));
+ let f=filter;
+ main.innerHTML+='<section class="casefilter"><div class="filters">'+
+ (role==="all"?cityField("city",f.city):"")+
+ fld("系統編號","id",input("id",f.id||"","text",'placeholder="請輸入系統編號"'))+
+ '<div class="field">檢查日期（民國）'+input("start",f.start||"","text",'placeholder="起日 115年1月1日"')+input("end",f.end||"","text",'placeholder="迄日 115年12月31日"')+'</div>'+
+ fld("業者名稱","company",input("company",f.company||""))+
+ fld("查核結果","status",sel("status",[["","全部"],"草稿","合格","不合格"],f.status||""))+
+ fld("追蹤進度","progress",sel("progress",[["","全部"],"草稿","查處中","合格","裁罰完畢結案","未裁罰"],f.progress||""))+
+ '</div><div class="buttons">'+btn("查詢","search","primary")+btn("清空","clear","danger")+'</div></section><div id="listResults"></div>';
+ main.querySelector(".pagehead").classList.add("casehead");drawList();
+};
+drawList=function(){
+ if(page!=="J3")return oldDrawList();
+ let f=applied,rows=db.j3.filter(x=>scope(x)&&(!f.city||x.city===f.city)&&(!f.id||x.id.includes(f.id))&&(!f.company||x.company?.includes(f.company)||x.branch?.includes(f.company))&&(!f.status||x.status===f.status)&&(!f.progress||follow(x)===f.progress)&&(!f.start||dateKey(x.date)>=dateKey(f.start))&&(!f.end||dateKey(x.date)<=dateKey(f.end)));
+ const coll=new Intl.Collator("zh-Hant",{numeric:true});
+ rows.sort((a,b)=>{for(let s of activeSort){let val=x=>s.field==="progress"?follow(x):s.field==="date"?dateKey(x.date):x[s.field]||"";let av=val(a),bv=val(b),c=typeof av==="number"?av-bv:coll.compare(av,bv);if(c)return s.dir==="asc"?c:-c}return 0});
+ let h=["系統編號","檢查縣市","檢查日期","業者名稱","查核結果","追蹤進度","操作"];
+ let body=rows.map(x=>'<tr>'+[x.id,x.city,formatRoc(x.date),x.company+(x.branch?"／"+x.branch:""),x.status,follow(x)].map(v=>'<td>'+esc(v)+'</td>').join("")+
+ '<td><div class="actions"><button class="small export" data-case-export="'+esc(x.id)+'">匯出</button><button class="small success" data-edit="'+esc(x.id)+'">編輯</button><button class="small danger" data-delete="'+esc(x.id)+'">刪除</button></div></td></tr>').join("");
+ document.getElementById("listResults").innerHTML='<div class="sortbar"><button class="small muted" id="openSort">排序</button></div><div class="tablebox casetable"><table><thead><tr>'+h.map(v=>'<th>'+v+'</th>').join("")+'</tr></thead><tbody>'+(body||'<tr><td colspan="7" class="empty">查無資料</td></tr>')+'</tbody></table></div>';
+ document.getElementById("openSort").onclick=()=>{tempSort=clone(activeSort);paintSort();document.getElementById("sortDialog").showModal()};
+};
+function paintSort(){
+ document.getElementById("sortRows").innerHTML=tempSort.map((s,i)=>'<div class="sortrow"><span>'+(i+1)+'</span><select data-sort-field="'+i+'">'+opts(sortFields,s.field)+'</select><select data-sort-dir="'+i+'">'+opts([["asc","由小到大"],["desc","由大到小"]],s.dir)+'</select><button class="muted" data-sort-up="'+i+'" '+(i===0?"disabled":"")+' aria-label="上移">▲</button><button class="muted" data-sort-down="'+i+'" '+(i===tempSort.length-1?"disabled":"")+' aria-label="下移">▼</button><button class="danger" data-sort-remove="'+i+'" aria-label="刪除條件">×</button></div>').join("");
+ document.getElementById("addSort").disabled=tempSort.length>=sortFields.length;
+}
+document.getElementById("sortDialog").addEventListener("change",e=>{let t=e.target;if(t.dataset.sortField!==undefined)tempSort[+t.dataset.sortField].field=t.value;if(t.dataset.sortDir!==undefined)tempSort[+t.dataset.sortDir].dir=t.value});
+document.getElementById("sortDialog").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;let d=b.dataset;
+ if(d.sortUp!==undefined){let i=+d.sortUp;if(i>0)[tempSort[i-1],tempSort[i]]=[tempSort[i],tempSort[i-1]];paintSort()}
+ if(d.sortDown!==undefined){let i=+d.sortDown;if(i+1<tempSort.length)[tempSort[i+1],tempSort[i]]=[tempSort[i],tempSort[i+1]];paintSort()}
+ if(d.sortRemove!==undefined){tempSort.splice(+d.sortRemove,1);paintSort()}
+});
+document.getElementById("addSort").onclick=()=>{let f=sortFields.find(([k])=>!tempSort.some(s=>s.field===k));tempSort.push({field:f?f[0]:"id",dir:"asc"});paintSort()};
+document.getElementById("clearSort").onclick=()=>{tempSort=[];paintSort()};
+document.getElementById("cancelSort").onclick=()=>document.getElementById("sortDialog").close();
+document.getElementById("applySort").onclick=()=>{activeSort=clone(tempSort);document.getElementById("sortDialog").close();drawList()};
+document.addEventListener("click",e=>{let b=e.target.closest("[data-case-export]");if(b)toast("案件匯出示意："+b.dataset.caseExport)});
+const oldOpenForm=openForm;
+openForm=function(j,id){
+ if(j&&!id&&role==="all"){toast("請先切換至縣市權限帳號，再新增 J31 表單");return}
+ return oldOpenForm(j,id);
+};
+reasonHtml=function(i){
+ let q=Q[i],a=draft.answers[i]||{};if(!bad(q,a))return "";
+ return '<div class="reason"><b>不合格情形</b>'+q.reasons.map(r=>'<label class="choice"><input type="checkbox" name="r'+i+'" value="'+esc(r)+'" '+((a.reasons||[]).includes(r)?"checked":"")+(q.reasons.length===1?" disabled":"")+'> '+esc(r)+'</label>').join("")+'</div>';
+};
+drawQuestions=function(){
+ document.getElementById("questions").innerHTML=Q.map((q,i)=>{
+  let a=draft.answers[i]||{},choices=i===17?["合格","不合格"]:["是","否",...(q.extra?[q.extra]:[])];
+  let rr=(id,val)=>'<div class="choices">'+choices.map(v=>{let label=v;if(v==="是"||v==="否")label=v+"（"+((q.reverse?v==="否":v==="是")?"合格":"不合格")+"）";return '<label class="choice"><input type="radio" name="'+id+'" value="'+esc(v)+'" '+(v===val?"checked":"")+'> '+esc(label)+'</label>'}).join("")+'</div>';
+  return '<div class="question"><h3>'+NUM[i]+'、'+esc(q.title)+'</h3>'+
+   (q.law&&q.law!=="無"?'<div class="law">依據：'+esc(q.law)+'</div>':"")+
+   (i===17?fld("其他說明","other17",'<textarea id="other17" name="other17">'+esc(a.other||"")+'</textarea>'):"")+
+   (q.groups?q.groups.map((g,k)=>'<div class="field">'+esc(g)+rr("q"+i+(k?"b":""),k?a.result2:a.result)+'</div>').join(""):'<div class="field">檢查結果'+rr("q"+i,a.result)+'</div>')+
+   '<div id="reason'+i+'">'+reasonHtml(i)+'</div>'+
+   (q.notes.length?'<div class="field">備註'+q.notes.map((n,k)=>fld(n,"n"+i+"_"+k,'<input id="n'+i+'_'+k+'" name="n'+i+'_'+k+'" value="'+esc(a.notes?.[n]||"")+'">')).join("")+'</div>':"")+'</div>';
+ }).join("");
+};
+render();
+</script>
+
+<style>
+.other-title{display:flex;align-items:center;gap:9px;max-width:650px}.other-title input{flex:1;min-width:100px;font-weight:400}
+.group-report th{position:static;white-space:normal;min-width:90px}.group-report th.group-title{min-width:260px;max-width:360px;background:#d5e7f1;line-height:1.65}
+.group-report td{white-space:normal}.group-report .subhead{background:#e8f1f6}
+</style>
+<script>
+reasonHtml=function(i){
+ let q=Q[i],a=draft.answers[i]||{};if(!bad(q,a))return "";
+ return '<div class="reason"><b>不合格情形</b>'+q.reasons.map(r=>'<label class="choice"><input type="checkbox" name="r'+i+'" value="'+esc(r)+'" '+((a.reasons||[]).includes(r)?"checked":"")+(q.reasons.length===1?" disabled":"")+'> '+esc(r)+'</label>').join("")+
+ (i===17&&(a.reasons||[]).includes("其他")?fld("其他不合格情形","other17",input("other17",a.other||"")):"")+'</div>';
+};
+drawQuestions=function(){
+ document.getElementById("questions").innerHTML=Q.map((q,i)=>{
+  let a=draft.answers[i]||{},choices=i===17?["合格","不合格"]:["是","否",...(q.extra?[q.extra]:[])];
+  let rr=(id,val)=>'<div class="choices">'+choices.map(v=>{let label=v;if(v==="是"||v==="否")label=v+"（"+((q.reverse?v==="否":v==="是")?"合格":"不合格")+"）";return '<label class="choice"><input type="radio" name="'+id+'" value="'+esc(v)+'" '+(v===val?"checked":"")+'> '+esc(label)+'</label>'}).join("")+'</div>';
+  let title=i===17?'<div class="other-title"><h3>十八、其他</h3>'+input("otherTopic18",draft.otherTopic18||"")+'</div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
+  return '<div class="question">'+title+
+   (q.law&&q.law!=="無"?'<div class="law">依據：'+esc(q.law)+'</div>':"")+
+   (q.groups?q.groups.map((g,k)=>'<div class="field">'+esc(g)+rr("q"+i+(k?"b":""),k?a.result2:a.result)+'</div>').join(""):'<div class="field">檢查結果'+rr("q"+i,a.result)+'</div>')+
+   '<div id="reason'+i+'">'+reasonHtml(i)+'</div>'+
+   (q.notes.length?'<div class="field">備註'+q.notes.map((n,k)=>fld(n,"n"+i+"_"+k,'<input id="n'+i+'_'+k+'" name="n'+i+'_'+k+'" value="'+esc(a.notes?.[n]||"")+'">')).join("")+'</div>':"")+'</div>';
+ }).join("");
+};
+const v2List=list,v2DrawList=drawList;
+list=function(){
+ if(page!=="J31")return v2List();
+ let f=filter;
+ main.innerHTML=head("J31 租服業登記執業家數統計作業查詢",btn("＋ 批次匯入","import")+btn("＋ 新增表單","new"));
+ main.querySelector(".pagehead").classList.add("casehead");
+ main.innerHTML+='<section class="casefilter"><div class="filters">'+
+ (role==="all"?cityField("city",f.city):"")+
+ fld("系統編號","id",input("id",f.id||"","text",'placeholder="請輸入系統編號"'))+
+ fld("報送年度","year",sel("year",[["","全部"],...years()],f.year??YEAR))+
+ fld("季度","quarter",sel("quarter",[["","全部"],...[1,2,3,4].map(n=>[n,"第"+n+"季"])],f.quarter||""))+
+ '</div><div class="buttons">'+btn("查詢","search","primary")+btn("清空","clear","danger")+'</div></section><div id="listResults"></div>';
+ drawList();
+};
+drawList=function(){
+ if(page!=="J31")return v2DrawList();
+ let f=applied,rows=db.j31.filter(x=>scope(x)&&(!f.city||x.city===f.city)&&(!f.id||x.id.includes(f.id))&&(!f.year||String(x.year)===f.year)&&(!f.quarter||String(x.quarter)===f.quarter));
+ let h=["系統編號","縣市","報送年度","季度","登記執業家數","操作"];
+ let body=rows.map(x=>'<tr>'+[x.id,x.city,x.year+"年","第"+x.quarter+"季",x.count+" 家"].map(v=>'<td>'+esc(v)+'</td>').join("")+
+ '<td><div class="actions"><button class="small success" data-edit="'+esc(x.id)+'">編輯</button><button class="small danger" data-delete="'+esc(x.id)+'">刪除</button></div></td></tr>').join("");
+ document.getElementById("listResults").innerHTML='<div class="tablebox casetable"><table><thead><tr>'+h.map(v=>'<th>'+v+'</th>').join("")+'</tr></thead><tbody>'+(body||'<tr><td colspan="6" class="empty">查無資料</td></tr>')+'</tbody></table></div>';
+};
+Q[11].reasons=["出租人提前終止租約，包租業未於期限內通知次承租人終止轉租契約、無正當理由未協調返還租賃住宅、無正當理由未執行屋況或附屬設備點交事務、未退還預收租金或押金。"];
+const rawReportRows=reportRows;
+const reasonNumbers=new Map(Q.flatMap(q=>q.reasons).map((r,i)=>[r,i+1]));
+function numbered(r){return reasonNumbers.has(r)?"("+reasonNumbers.get(r)+")"+r:r}
+reportRows=function(id){
+ let d=rawReportRows(id);
+ if(id==="J303")d.h=d.h.map((v,i)=>i>=2?numbered(v):v);
+ if(id==="J304"){d.rows=d.rows.map((r,i)=>i?[numbered(r[0]),...r.slice(1)]:r);d.top=d.top.map(r=>[r[0],numbered(r[1]),...r.slice(2)])}
+ return d;
+};
+const v2DrawReport=drawReport;
+drawReport=function(){
+ if(page!=="J301")return v2DrawReport();
+ let d=reportRows(page),city=role==="all"?(applied.city||"全國"):role,year=applied.year||YEAR,now=new Date();
+ let start=13,end=d.h.length-8,groups=Q.map((q,i)=>({title:NUM[i]+"、"+(i===16?"配合業務檢查：檢查過程中受檢對象是否規避、妨礙或拒絕？":q.title),n:2+q.notes.length+(q.groups?1:0)+(i===17?1:0)}));
+ let top=d.h.slice(0,start).map(v=>'<th rowspan="2">'+esc(v)+'</th>').join("")+groups.map(g=>'<th class="group-title" colspan="'+g.n+'">'+esc(g.title)+'</th>').join("")+d.h.slice(end).map(v=>'<th rowspan="2">'+esc(v)+'</th>').join("");
+ let sub=Q.map((q,i)=>['檢查結果',...(q.groups?['網站檢查結果']:[]),'不合格情形',...q.notes,...(i===17?['其他題目說明']:[])].map(v=>'<th class="subhead">'+esc(v)+'</th>').join("")).join("");
+ let rows=d.rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("");
+ document.getElementById("reportResults").innerHTML='<div class="reporthead">'+esc(page+" "+FULL[page]+"－"+city+" "+year+"年")+'　<span class="hint">產製時間 '+esc(formatRoc((now.getFullYear()-1911)+"/"+pad(now.getMonth()+1)+"/"+pad(now.getDate())))+'</span></div><div class="tablebox"><table class="group-report"><thead><tr>'+top+'</tr><tr>'+sub+'</tr></thead><tbody>'+(rows||'<tr><td colspan="'+d.h.length+'">查無資料</td></tr>')+'</tbody></table></div>';
+};
+render();
+</script>
+
+<style>
+body{background:#fff}
+main,.top,aside,.panel,.casefilter,.tablebox,.casetable,th,td,.group-report th,.group-report .subhead,.casetable th,.casetable td,tbody tr,tbody tr:nth-child(even),.casetable tbody tr:nth-child(even),.footerbuttons,.notice,.reason,.badge,.badge.ok,.badge.bad,.searchpop,.nav,.nav.active,.nav:hover{background:transparent}
+.nav.active{border-left:3px solid currentColor}.badge{border:1px solid #b9c3cb}.reason{border-left:2px solid #aab6bf}
+</style>
+<script>document.addEventListener("focusout",e=>{let t=e.target;if(t.tagName==="INPUT"&&["date","penaltyDate","start","end"].includes(t.name)&&validDate(t.value))t.value=formatRoc(t.value)});</script>
+</body></html>
