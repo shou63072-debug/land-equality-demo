@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>平權查核宣導系統｜J3 系列介面雛型 V8</title>
+<title>平權查核宣導系統｜J3 系列介面雛型 V9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243849;font:15px/1.55 "Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f5f6f7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:6px;padding:9px 17px;font-weight:600;color:white;background:#285580}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #127db8;outline-offset:2px}.primary{background:#008cc8}.danger{background:#df414a}.success{background:#07864b}.export{background:#e8ad00;color:#242b30}.muted{background:#e7ecef;color:#354a5a}.small{padding:6px 11px;font-size:13px}.top{height:58px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:4;border-bottom:1px solid #d9e0e4}.brand{font-size:23px;font-weight:800;color:#1b3547;display:flex;align-items:center;gap:9px}.mark{border:3px solid #367395;border-right-color:#a5bc72;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#86a54d}.hamb{position:absolute;left:12px;background:#eef2f4;color:#263c4d;padding:7px 13px}.role{position:absolute;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:#576978}.role select{width:auto;padding:5px 9px;font-size:13px}.layout{display:flex;min-height:calc(100vh - 58px)}aside{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #dbe1e5;padding:19px 11px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}.sidecaption{font-size:12px;color:#617483;padding:0 12px 12px}.nav{width:100%;text-align:left;background:transparent;color:#304657;border-radius:4px;font-weight:500;margin:2px 0;padding:10px 12px}.nav.active{background:#e1edf4;color:#19496b;border-left:3px solid #346e97;font-weight:700}.nav:hover{background:#edf3f6}.subnav{border-left:1px solid #dbe3e8;margin:4px 0 0 12px;padding-left:6px}.subnav .nav{font-size:13px}.navhead{font-weight:700;padding-top:17px}body.collapsed aside{display:none}main{flex:1;min-width:0;padding:0 22px 32px;background:linear-gradient(150deg,rgba(204,226,160,.7),rgba(169,219,247,.72) 38%,#f5f6f7 78%) top/100% 420px no-repeat} .crumb{font-size:12px;color:#50697b;padding-top:14px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:9px 0 16px}h1{font-size:clamp(21px,2.1vw,31px);line-height:1.3;color:#244f73;margin:0}h2{font-size:20px;color:#244f73;margin:0 0 12px}h3{font-size:17px;color:#284f6a;margin:0 0 9px}.actions,.buttons,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:rgba(255,255,255,.8);border:1px solid #d2dce2;border-radius:7px;padding:17px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;align-items:end}.field{display:block;font-weight:600;color:#344f62;font-size:14px}.field>span,.field>label{display:block;margin-bottom:5px}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #bac9d2;background:#fff;color:#233747;border-radius:5px;padding:8px 10px;width:100%;min-height:39px}input[type=radio],input[type=checkbox]{accent-color:#147aa8;width:16px;height:16px;margin:0}textarea{min-height:75px;resize:vertical}.formwrap{max-width:950px;margin:auto}.basic{display:grid;gap:14px;max-width:450px}.choices{display:flex;gap:10px 22px;flex-wrap:wrap;margin:7px 0}.choice{display:inline-flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}.question{padding:17px 0;border-top:1px solid #d1dce3}.question h3{line-height:1.6}.question .field,.follow .field{margin:12px 0;max-width:460px}.law,.hint{color:#607381;font-size:13px}.reason{padding:10px 13px;border-left:3px solid #d99336;background:#fff6e7;margin:9px 0}.reason .choice{display:flex;margin:5px 0}.tablebox{overflow:auto;border:1px solid #c3d0d9;border-radius:5px;background:rgba(255,255,255,.75)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;border:1px solid #c8d3da;text-align:left;vertical-align:top}th{background:#e1edf4;color:#28475e;white-space:nowrap;position:sticky;top:0;z-index:1}td{min-width:60px}tbody tr:nth-child(even){background:#f4f8fa}td .actions{flex-wrap:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#e5eaee;color:#435b6b;white-space:nowrap}.ok{background:#ddf2e4;color:#176c38}.bad{background:#fde3e1;color:#a92d30}.reporthead{margin:17px 0 9px;color:#285573;font-weight:700;font-size:19px}.empty{text-align:center;color:#617684;padding:28px}.footerbuttons{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:9px;background:#f6f9fa;border-top:1px solid #ccd8df;padding:12px;z-index:2}.notice{padding:10px 13px;border:1px solid #c6dbe8;background:#eef6fb;border-radius:5px;font-size:13px}.sig{border:1px dashed #91a8b5;background:white;width:100%;max-width:480px;touch-action:none;display:block}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>div{min-width:0}.searchselect{position:relative}.searchpop{position:absolute;top:100%;left:0;right:0;max-height:210px;overflow:auto;background:#fff;border:1px solid #aabdc8;box-shadow:0 5px 12px #18364b22;z-index:3}.searchpop button{display:block;text-align:left;background:white;color:#294359;font-weight:400;border-radius:0;width:100%;padding:7px 10px}.searchpop button:hover{background:#e5eff5}dialog{border:1px solid #bdccd6;border-radius:9px;padding:22px;width:min(430px,90vw);color:#263b4b}dialog::backdrop{background:#1a2e3b66}#toast{position:fixed;right:18px;bottom:18px;background:#244c68;color:white;padding:10px 17px;border-radius:6px;z-index:9;display:none}.nowrap{white-space:nowrap}.reporttable td{white-space:nowrap}.reporttable th{white-space:normal;min-width:85px}.separator{border:0;border-top:1px solid #cedae2;margin:17px 0}
 @media(max-width:850px){aside{width:190px}main{padding:0 12px 25px}.brand{font-size:17px}.role span{display:none}.dual{grid-template-columns:1fr}}@media(max-width:640px){aside{position:fixed;z-index:3;top:58px;left:0;box-shadow:3px 0 12px #0002;width:215px}.top .brand{font-size:15px}.mark{width:24px;height:24px}.role{right:5px}.role select{max-width:90px}.layout{display:block}}
-.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.rankgrid .tablebox{min-width:0}.rankgrid td{white-space:normal}@media(max-width:1050px){.rankgrid{grid-template-columns:1fr}}.entry-tag{font-size:12px;font-weight:600;margin-left:6px;color:#657783}.entry-tag.required{color:#a53030}.entry-errors{border:1px solid #c97676;background:#fff6f4;padding:12px 16px;border-radius:6px;margin:0 0 14px;color:#862626}.entry-errors ul{margin:6px 0;padding-left:20px}.entry-errors button{background:transparent;color:inherit;padding:2px 0;text-align:left;font-weight:500;text-decoration:underline}.entry-invalid{outline:2px solid #b84646;outline-offset:2px}.entry-help{font-size:13px;color:#607381;margin:6px 0 12px}</style></head><body>
+.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.rankgrid .tablebox{min-width:0}.rankgrid td{white-space:normal}@media(max-width:1050px){.rankgrid{grid-template-columns:1fr}}.entry-errors{border:1px solid #c97676;background:#fff6f4;padding:12px 16px;border-radius:6px;margin:0 0 14px;color:#862626}.entry-errors ul{margin:6px 0;padding-left:20px}.entry-errors button{background:transparent;color:inherit;padding:2px 0;text-align:left;font-weight:500;text-decoration:underline}.entry-invalid{outline:2px solid #b84646;outline-offset:2px}</style></head><body>
 <header class="top"><button class="hamb" id="hamb" aria-label="切換側邊選單">☰</button><div class="brand"><span class="mark">✓</span>平權查核宣導系統</div><div class="role"><span>雛型權限</span><select id="role" aria-label="雛型權限"><option value="all">中央</option><option value="臺北市">臺北市</option><option value="新北市">新北市</option></select></div></header>
 <div class="layout"><aside id="side"></aside><main id="main"></main></div><dialog id="dialog"><h2 id="dtitle"></h2><p id="dtext"></p><div class="actions"><button class="muted" id="dcancel">取消</button><button id="dok">確認</button></div></dialog><div id="toast" role="status"></div>
 
@@ -86,7 +86,8 @@ function seed(){
 }
 function loadDb(){
  try{
-  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV8"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV9"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let prior8=JSON.parse(localStorage.getItem("landJ3PrototypeV8"));if(prior8&&Array.isArray(prior8.j3)&&Array.isArray(prior8.j31))return prior8;
   let prior7=JSON.parse(localStorage.getItem("landJ3PrototypeV7"));if(prior7&&Array.isArray(prior7.j3)&&Array.isArray(prior7.j31))return prior7;
   let prior=JSON.parse(localStorage.getItem("landJ3PrototypeV6"));if(prior&&Array.isArray(prior.j3)&&Array.isArray(prior.j31))return prior;
    let old=JSON.parse(localStorage.getItem("landJ3PrototypeV1"));
@@ -114,7 +115,7 @@ function normalizeDb(d){
  return d;
 }
 let db=normalizeDb(loadDb());
-function save(){try{localStorage.setItem("landJ3PrototypeV8",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
+function save(){try{localStorage.setItem("landJ3PrototypeV9",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
 function confirmBox(title,msg,fn){
  let d=document.getElementById("dialog");document.getElementById("dtitle").textContent=title;document.getElementById("dtext").textContent=msg;
@@ -126,10 +127,7 @@ function options(a,v){return a.map(x=>{let [k,l]=Array.isArray(x)?x:[x,x];return
 function select(n,a,v){return '<select name="'+esc(n)+'" id="'+esc(n)+'">'+options(a,v)+'</select>'}
 function inp(n,v,type="text",extra=""){return '<input name="'+esc(n)+'" id="'+esc(n)+'" type="'+type+'" value="'+esc(v)+'" '+extra+'>'}
 function area(n,v){return '<textarea name="'+esc(n)+'" id="'+esc(n)+'">'+esc(v)+'</textarea>'}
-function entryField(label,requirement,html){
- let tag=requirement===true?"必填":requirement===false?"選填":requirement;
- return '<div class="field"><span>'+esc(label)+'<small class="entry-tag '+(requirement===true?'required':'')+'">'+esc(tag)+'</small></span>'+html+'</div>';
-}
+function entryField(label,requirement,html){return field(label,html)}
 function field(label,html){return '<div class="field"><span>'+esc(label)+'</span>'+html+'</div>'}
 function radios(n,a,v){return '<div class="choices">'+a.map(x=>{let [k,l]=Array.isArray(x)?x:[x,x];return '<label class="choice"><input type="radio" name="'+esc(n)+'" value="'+esc(k)+'" '+(k===v?"checked":"")+'> '+esc(l)+'</label>'}).join("")+'</div>'}
 function checks(n,a,v){return '<div class="choices">'+a.map(x=>'<label class="choice"><input type="checkbox" name="'+esc(n)+'" value="'+esc(x)+'" '+((v||[]).includes(x)?"checked":"")+'> '+esc(x)+'</label>').join("")+'</div>'}
@@ -205,8 +203,8 @@ function renderForm(){
  E("經營項目",false,checks("items",["代管","包租"],f.items))+
  E("設立登記情形",false,checks("register",["已領租賃住宅服務業登記證","已領分設營業處所登記證","已完成分設營業處所登記"],f.register))+
  E("是否為檢舉案件",true,radios("report",["是","否"],f.report))+E("是否為消費爭議案件",true,radios("dispute",["是","否"],f.dispute))+
- '</div></section><section class="panel"><h2>貳、檢查內容</h2><p class="entry-help">標示必填的欄位須於送出前完成。第十八題可視需要填寫。</p><div id="questions">'+Q.map((q,i)=>'<div class="question" id="question'+i+'">'+questionHtml(i)+'</div>').join("")+
- '</div></section><section class="panel follow" id="follow"></section><section class="panel"><h2>肆、業者具結（選填）</h2>'+
+ '</div></section><section class="panel"><h2>貳、檢查內容</h2><div id="questions">'+Q.map((q,i)=>'<div class="question" id="question'+i+'">'+questionHtml(i)+'</div>').join("")+
+ '</div></section><section class="panel follow" id="follow"></section><section class="panel"><h2>肆、業者具結</h2>'+
  '<p>前列檢查項目、結果及紀錄與事實相符，檢查人員執行檢查時，並無不法行為，特此具結。</p><div class="basic">'+
  E("姓名",false,inp("signName",f.signName))+E("職稱",false,radios("signTitle",["負責人","現場工作人員"],f.signTitle))+
  E("具結人簽章",false,'<canvas id="signature" class="sig" width="480" height="170"></canvas>'+button("清除簽章","clearSig","small muted"))+
@@ -222,11 +220,11 @@ function resultChoices(i){
 function questionHtml(i){
  let q=Q[i],a=draft.answers[i],badNow=isBad(q,a,i);
  if(badNow&&q.reasons.length===1)a.reasons=[q.reasons[0]];
- let title=i===17?'<div class="other-title"><h3>十八、其他</h3>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查題目（選填）" placeholder="其他檢查題目（選填）"')+'</div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
- let required=i===17?"有填題目時必填":true;
+ let title=i===17?'<div class="other-title"><h3>十八、其他</h3>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查題目" placeholder="輸入其他檢查題目"')+'</div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
+ let required=i!==17;
  let result=q.groups?q.groups.map((g,k)=>entryField(g,required,radios("q"+i+"_"+k,resultChoices(i),k?a.result2:a.result))).join(""):
  entryField("檢查結果",required,radios("q"+i+"_0",resultChoices(i),a.result));
- let reasons=badNow?'<div class="reason"><b>不合格情形（必填）</b><div class="choices">'+q.reasons.map(r=>'<label class="choice"><input type="checkbox" name="reason'+i+'" value="'+esc(r)+'" '+((a.reasons||[]).includes(r)?"checked":"")+(q.reasons.length===1?" disabled":"")+'> '+esc(r)+'</label>').join("")+'</div>'+
+ let reasons=badNow?'<div class="reason"><b>不合格情形</b><div class="choices">'+q.reasons.map(r=>'<label class="choice"><input type="checkbox" name="reason'+i+'" value="'+esc(r)+'" '+((a.reasons||[]).includes(r)?"checked":"")+(q.reasons.length===1?" disabled":"")+'> '+esc(r)+'</label>').join("")+'</div>'+
  (i===17&&(a.reasons||[]).includes("其他")?entryField("其他不合格情形",true,inp("reasonOther",a.other)):"")+'</div>':"";
  let nr=i===2?!badNow?false:true:true;
  let notes=q.notes.length?field("備註",q.notes.map((n,k)=>entryField(n,nr,inp("note_"+i+"_"+k,a.notes?.[n]||""))).join("")):"";
@@ -280,6 +278,8 @@ function validateJ3(f){
  if(!DIST[f.city]?.includes(f.dist))add("行政區","dist");
  if(!has(f.address))add("路段地址","address");
  if(!f.business)add("營業情形","business");
+ if(!f.items?.length)add("經營項目","items");
+ if(!f.register?.length)add("設立登記情形","register");
  if(!f.report)add("是否為檢舉案件","report");
  if(!f.dispute)add("是否為消費爭議案件","dispute");
  Q.forEach((q,i)=>{
@@ -311,7 +311,7 @@ function showEntryErrors(errors,focus=true){
  document.querySelectorAll(".entry-invalid").forEach(el=>el.classList.remove("entry-invalid"));
  box.hidden=!errors.length;
  if(!errors.length){box.innerHTML="";return}
- box.innerHTML='<strong>請完成以下必填或格式錯誤欄位</strong><ul>'+errors.map(e=>'<li><button type="button" data-error-target="'+esc(e.key)+'">'+esc(e.label)+'</button></li>').join("")+'</ul>';
+ box.innerHTML='<strong>請完成以下欄位或修正格式</strong><ul>'+errors.map(e=>'<li><button type="button" data-error-target="'+esc(e.key)+'">'+esc(e.label)+'</button></li>').join("")+'</ul>';
  for(let e of errors){let t=entryTarget(e.key);if(t)(t.closest(".field,.reason")||t).classList.add("entry-invalid")}
  if(focus){box.focus();box.scrollIntoView({block:"start",behavior:"smooth"})}
 }
