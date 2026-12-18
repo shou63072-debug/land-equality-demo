@@ -41,7 +41,7 @@ async function unzipXlsx(file){let b=new Uint8Array(await file.arrayBuffer()),v=
 </script>
 <dialog id="scopeDialog"><h2>選擇雛型縣市權限</h2><p>J31 表單由縣市帳號填報。請選擇要模擬的縣市。</p><div id="scopeChoice"></div><div class="actions"><button type="button" data-action="scopeCancel" class="muted">取消</button><button type="button" data-action="scopeApply">切換並新增</button></div></dialog>
 <script>const NUM=["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八"];
-const REPORTS=[["J301","合法租服業業務檢查－檢查用報表"],["J3101","合法租服業執業家數統計－檢查用報表"],["J302","合法租服業務檢查－消保績效統計報表"],["J303","合法租服業業務檢查－消保績效不合格原因統計表（按縣市）"],["J304","合法租服業業務檢查－消保績效不合格原因統計表（直式排序）"]];
+const REPORTS=[["J301","合法租服業業務檢查－檢查用報表"],["J3101","合法租服業執業家數統計－檢查用報表"],["J302","合法租服業業務檢查－消保績效統計報表"],["J303","合法租服業業務檢查－消保績效不合格原因統計表（按縣市）"],["J304","合法租服業業務檢查－消保績效不合格原因統計表（直式排序）"]];
 const REPORT_TITLES={
  J301:"合法租服業業務檢查－檢查用報表",
  J3101:"合法租服業執業家數統計－檢查用報表",
