@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>平權查核宣導系統｜J3 系列介面雛型 V11</title>
+<title>平權查核宣導系統｜J3 系列介面雛型 V12</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243849;font:15px/1.55 "Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f5f6f7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:6px;padding:9px 17px;font-weight:600;color:white;background:#285580}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #127db8;outline-offset:2px}.primary{background:#008cc8}.danger{background:#df414a}.success{background:#07864b}.export{background:#e8ad00;color:#242b30}.muted{background:#e7ecef;color:#354a5a}.small{padding:6px 11px;font-size:13px}.top{height:58px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:4;border-bottom:1px solid #d9e0e4}.brand{font-size:23px;font-weight:800;color:#1b3547;display:flex;align-items:center;gap:9px}.mark{border:3px solid #367395;border-right-color:#a5bc72;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#86a54d}.hamb{position:absolute;left:12px;background:#eef2f4;color:#263c4d;padding:7px 13px}.role{position:absolute;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:#576978}.role select{width:auto;padding:5px 9px;font-size:13px}.layout{display:flex;min-height:calc(100vh - 58px)}aside{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #dbe1e5;padding:19px 11px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}.sidecaption{font-size:12px;color:#617483;padding:0 12px 12px}.nav{width:100%;text-align:left;background:transparent;color:#304657;border-radius:4px;font-weight:500;margin:2px 0;padding:10px 12px}.nav.active{background:#e1edf4;color:#19496b;border-left:3px solid #346e97;font-weight:700}.nav:hover{background:#edf3f6}.subnav{border-left:1px solid #dbe3e8;margin:4px 0 0 12px;padding-left:6px}.subnav .nav{font-size:13px}.navhead{font-weight:700;padding-top:17px}body.collapsed aside{display:none}main{flex:1;min-width:0;padding:0 22px 32px;background:#fff} .crumb{font-size:12px;color:#50697b;padding-top:14px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:9px 0 16px}h1{font-size:clamp(21px,2.1vw,31px);line-height:1.3;color:#244f73;margin:0}h2{font-size:20px;color:#244f73;margin:0 0 12px}h3{font-size:17px;color:#284f6a;margin:0 0 9px}.actions,.buttons,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:rgba(255,255,255,.8);border:1px solid #d2dce2;border-radius:7px;padding:17px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;align-items:end}.field{display:block;font-weight:600;color:#344f62;font-size:14px}.field>span,.field>label{display:block;margin-bottom:5px}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #bac9d2;background:#fff;color:#233747;border-radius:5px;padding:8px 10px;width:100%;min-height:39px}input[type=radio],input[type=checkbox]{accent-color:#147aa8;width:16px;height:16px;margin:0}textarea{min-height:75px;resize:vertical}.formwrap{max-width:950px;margin:auto}.basic{display:grid;gap:14px;max-width:450px}.choices{display:flex;gap:10px 22px;flex-wrap:wrap;margin:7px 0}.choice{display:inline-flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}.question{padding:17px 0;border-top:1px solid #d1dce3}.question h3{line-height:1.6}.question .field,.follow .field{margin:12px 0;max-width:460px}.law,.hint{color:#607381;font-size:13px}.reason{padding:10px 13px;border-left:3px solid #d99336;background:#fff6e7;margin:9px 0}.reason .choice{display:flex;margin:5px 0}.tablebox{overflow:auto;border:1px solid #c3d0d9;border-radius:5px;background:rgba(255,255,255,.75)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;border:1px solid #c8d3da;text-align:left;vertical-align:top}th{background:#e1edf4;color:#28475e;white-space:nowrap;position:sticky;top:0;z-index:1}td{min-width:60px}tbody tr:nth-child(even){background:#f4f8fa}td .actions{flex-wrap:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#e5eaee;color:#435b6b;white-space:nowrap}.ok{background:#ddf2e4;color:#176c38}.bad{background:#fde3e1;color:#a92d30}.reporthead{margin:17px 0 9px;color:#285573;font-weight:700;font-size:19px}.empty{text-align:center;color:#617684;padding:28px}.footerbuttons{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:9px;background:#f6f9fa;border-top:1px solid #ccd8df;padding:12px;z-index:2}.notice{padding:10px 13px;border:1px solid #c6dbe8;background:#eef6fb;border-radius:5px;font-size:13px}.sig{border:1px dashed #91a8b5;background:white;width:100%;max-width:480px;touch-action:none;display:block}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>div{min-width:0}.searchselect{position:relative}.searchpop{position:absolute;top:100%;left:0;right:0;max-height:210px;overflow:auto;background:#fff;border:1px solid #aabdc8;box-shadow:0 5px 12px #18364b22;z-index:3}.searchpop button{display:block;text-align:left;background:white;color:#294359;font-weight:400;border-radius:0;width:100%;padding:7px 10px}.searchpop button:hover{background:#e5eff5}dialog{border:1px solid #bdccd6;border-radius:9px;padding:22px;width:min(430px,90vw);color:#263b4b}dialog::backdrop{background:#1a2e3b66}#toast{position:fixed;right:18px;bottom:18px;background:#244c68;color:white;padding:10px 17px;border-radius:6px;z-index:9;display:none}.nowrap{white-space:nowrap}.reporttable td{white-space:nowrap}.reporttable th{white-space:normal;min-width:85px}.separator{border:0;border-top:1px solid #cedae2;margin:17px 0}
 @media(max-width:850px){aside{width:190px}main{padding:0 12px 25px}.brand{font-size:17px}.role span{display:none}.dual{grid-template-columns:1fr}}@media(max-width:640px){aside{position:fixed;z-index:3;top:58px;left:0;box-shadow:3px 0 12px #0002;width:215px}.top .brand{font-size:15px}.mark{width:24px;height:24px}.role{right:5px}.role select{max-width:90px}.layout{display:block}}
@@ -95,7 +95,8 @@ function seed(){
 }
 function loadDb(){
  try{
-  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV11"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV12"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let prior11=JSON.parse(localStorage.getItem("landJ3PrototypeV11"));if(prior11&&Array.isArray(prior11.j3)&&Array.isArray(prior11.j31))return prior11;
   let prior10=JSON.parse(localStorage.getItem("landJ3PrototypeV10"));if(prior10&&Array.isArray(prior10.j3)&&Array.isArray(prior10.j31))return prior10;
   let prior9=JSON.parse(localStorage.getItem("landJ3PrototypeV9"));if(prior9&&Array.isArray(prior9.j3)&&Array.isArray(prior9.j31))return prior9;
   let prior8=JSON.parse(localStorage.getItem("landJ3PrototypeV8"));if(prior8&&Array.isArray(prior8.j3)&&Array.isArray(prior8.j31))return prior8;
@@ -126,7 +127,7 @@ function legacyNormalizeDb(d){
  return d;
 }
 let db=normalizeDb(loadDb());
-function save(){try{localStorage.setItem("landJ3PrototypeV11",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
+function save(){try{localStorage.setItem("landJ3PrototypeV12",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
 function confirmBox(title,msg,fn){
  let d=document.getElementById("dialog");document.getElementById("dtitle").textContent=title;document.getElementById("dtext").textContent=msg;
@@ -212,15 +213,15 @@ function legacyRenderForm(){
  field("營業地址",E("縣市",true,searchSelect("city",f.city))+E("行政區",true,searchSelect("dist",f.dist))+E("路段地址",true,inp("address",f.address)))+
  E("營業情形",true,radios("business",["營業中","未營業","停業中"],f.business))+
  E("經營項目",false,checks("items",["代管","包租"],f.items))+
- E("設立登記情形",false,checks("register",["已領租賃住宅服務業登記證","已領分設營業處所登記證","已完成分設營業處所登記"],f.register))+
  E("是否為檢舉案件",true,radios("report",["是","否"],f.report))+E("是否為消費爭議案件",true,radios("dispute",["是","否"],f.dispute))+
+ E("設立登記情形",false,checks("register",["已領租賃住宅服務業登記證"],f.register))+
  '</div></section><section class="panel"><h2>貳、檢查內容</h2><div id="questions">'+Q.map((q,i)=>'<div class="question" id="question'+i+'">'+questionHtml(i)+'</div>').join("")+
  '</div></section><section class="panel follow" id="follow"></section><section class="panel"><h2>肆、業者具結</h2>'+
  '<p>前列檢查項目、結果及紀錄與事實相符，檢查人員執行檢查時，並無不法行為，特此具結。</p><div class="basic">'+
  E("姓名",false,inp("signName",f.signName))+E("職稱",false,radios("signTitle",["負責人","現場工作人員"],f.signTitle))+
  E("具結人簽章",false,'<canvas id="signature" class="sig" width="480" height="170"></canvas>'+button("清除簽章","clearSig","small muted"))+
  E("連絡電話",false,inp("phone",f.phone))+E("傳真",false,inp("fax",f.fax))+E("信箱",false,inp("email",f.email,"email"))+'</div></section>';
- main.innerHTML=head(j?"J31 租服業登記執業家數統計表單":"J3 合法租賃住宅服務業業務檢查紀錄表")+
+ main.innerHTML=head(j?"J31 租服業登記執業家數統計表單":"J3 租賃住宅服務業業務檢查紀錄表")+
  '<form id="entryForm" class="formwrap" novalidate><div id="formErrors" class="entry-errors" role="alert" tabindex="-1" hidden></div>'+basic+'<div class="footerbuttons">'+button("返回","back","muted")+
  (j?"":button("暫存","draft","muted"))+button("表單送出","submit","success")+'</div></form>';
  if(!j){drawFollow();initSignature()}
@@ -353,9 +354,9 @@ function resultText(i,a,group=0){
  if(i===2)return v==="是"?"有（不合格）":"無（合格）";
  return v+"（"+((q.reverse?v==="否":v==="是")?"合格":"不合格")+"）";
 }
-function reportData(id){
+function reportData(id,caseId=null){
  let year=+(applied.year||YEAR),selected=role==="all"?(applied.city||""):role,cities=selected?[selected]:CITIES;
- let cases=db.j3.filter(x=>scope(x)&&(!selected||x.city===selected)&&x.status!=="草稿"&&dateParts(x.date)?.[0]===year);
+ let cases=db.j3.filter(x=>scope(x)&&(caseId?x.id===caseId:(!selected||x.city===selected)&&x.status!=="草稿"&&dateParts(x.date)?.[0]===year));
  let annual=db.j31.filter(x=>scope(x)&&(!selected||x.city===selected)&&+x.year===year);
  const pct=(a,b)=>b?+(100*a/b).toFixed(2):0;
  const has=v=>v!==""&&v!=null;
@@ -369,14 +370,24 @@ function reportData(id){
  }
  if(id==="J301"){
   let base=["序號","系統編號","檢查日期","檢查縣市","受檢對象－公司","受檢對象－分設營業處所","營業地址","檢查人員","會同人員","營業情形","經營項目","設立登記情形","是否為檢舉案件","是否為消費爭議案件"];
-  let groups=Q.map((q,i)=>({title:NUM[i]+"、"+q.title,sub:[...(q.groups?q.groups.map(g=>"檢查結果－"+g):["檢查結果"]),"不合格情形",...q.notes.map(n=>"備註－"+noteLabel(i,n)),...(i===17?["其他題目說明",...([2,3].flatMap(k=>["第"+k+"組題目","第"+k+"組結果","第"+k+"組不合格情形","第"+k+"組其他說明"]))]:[])]}));
+  let groups=Q.map((q,i)=>({title:NUM[i]+"、"+q.title,sub:[
+   ...(q.groups?q.groups.map(g=>"檢查結果－"+g):["檢查結果"]),
+   ...q.reasons.map(r=>"不合格情形－"+r),
+   ...q.notes.map(n=>"備註－"+noteLabel(i,n)),
+   ...(i===17?["其他題目說明","其他不合格情形說明",...[2,3].flatMap(k=>["第"+k+"組題目","第"+k+"組結果",...q.reasons.map(r=>"第"+k+"組不合格情形－"+r),"第"+k+"組其他說明"])]:[])
+  ]}));
   let tail=["查核結果","裁罰情形","裁罰事由","裁罰日期","裁罰金額","不裁罰原因","是否輔導改善完畢","是否廢止許可或廢止登記"];
   let h=[...base,...groups.flatMap(g=>g.sub.map(s=>g.title+"－"+s)),...tail];
   let rows=cases.map((x,k)=>{
    let vals=[k+1,x.id,roc(x.date),x.city,x.company,x.branch,[x.city,x.dist,x.address].join(""),x.inspector,x.partner,x.business,(x.items||[]).join("、"),(x.register||[]).join("、"),x.report,x.dispute];
-   Q.forEach((q,i)=>{let a=x.answers?.[i]||{};vals.push(resultText(i,a));if(q.groups)vals.push(resultText(i,a,1));
-    vals.push((a.reasons||[]).map(r=>r==="其他"&&a.other?r+"："+a.other:r).join("、"));
-    q.notes.forEach(n=>vals.push(applicableNotes(i,a).includes(n)?a.notes?.[n]||"":""));if(i===17){vals.push(x.otherTopic18||"");for(let k=0;k<2;k++){let e=x.otherGroups?.[k]||{};vals.push(e.topic||"",e.result||"",(e.reasons||[]).join("、"),e.other||"")}}
+   Q.forEach((q,i)=>{
+    let a=x.answers?.[i]||{};vals.push(resultText(i,a));if(q.groups)vals.push(resultText(i,a,1));
+    q.reasons.forEach(r=>vals.push((a.reasons||[]).includes(r)?r:""));
+    q.notes.forEach(n=>vals.push(applicableNotes(i,a).includes(n)?a.notes?.[n]||"":""));
+    if(i===17){
+     vals.push(x.otherTopic18||"",a.reasons?.includes("其他")?a.other||"":"");
+     for(let k=0;k<2;k++){let e=x.otherGroups?.[k]||{};vals.push(e.topic||"",e.result||"",...q.reasons.map(r=>(e.reasons||[]).includes(r)?r:""),e.reasons?.includes("其他")?e.other||"":"")}
+    }
    });
    let bad=x.status==="不合格";vals.push(x.status,bad?x.penalty:"",bad&&x.penalty==="裁罰"?x.penaltyReason:"",bad&&x.penalty==="裁罰"?roc(x.penaltyDate):"",bad&&x.penalty==="裁罰"&&has(x.amount)?+x.amount:"",bad&&x.penalty==="不裁罰"?x.noPenalty:"",bad?x.improved:"",bad?x.revoked:"");return vals;
   });
@@ -395,9 +406,9 @@ function reportData(id){
   let calc=(label,cs)=>{let rows=bads.filter(x=>cs.includes(x.city));return [label,rows.length,...reasonList.map(r=>count(rows,r))]};
   let rows=[...(!selected?[calc("全國合計",cities),calc("六都合計",CITIES.slice(0,6)),["全國合計百分比",bads.length?100:0,...counts.map(n=>pct(n,bads.length))],["全國排序","",...ranks]]:[]),...cities.map(c=>calc(c,[c]))];return {h,rows};
  }
- let all=reasonList.map((r,i)=>[r.label,counts[i],pct(counts[i],bads.length),ranks[i]]);
+ let all=reasonList.map((r,i)=>[r.label,counts[i],pct(counts[i],bads.length),ranks[i]]).sort((a,b)=>b[1]-a[1]);
  let top=all.filter(r=>r[3]>0&&r[3]<=5).sort((a,b)=>a[3]-b[3]);
- return {h:["不合格原因","不符件數","百分比(%)","排序"],rows:[[selected||"全國合計",bads.length,bads.length?100:0,""],...all],topH:["前五名（序號）","不合格原因","不符件數","百分比(%)"],top:top.map(r=>[r[3],r[0],r[1],r[2]])};
+ return {h:["不合格原因","不符件數","百分比(%)","排序"],rows:[[selected||"全國合計",bads.length,bads.length?100:0,""],...all],topH:["排名","不合格原因","不符件數","百分比(%)"],top:top.map(r=>[r[3],r[0],r[1],r[2]])};
 }
 function reportPage(){
  let f=filters,annual=page==="J3101";
@@ -421,16 +432,16 @@ function drawReport(){
  }else result=simpleTable(d.h,d.rows);
  document.getElementById("reportResults").innerHTML='<div class="reporthead">'+esc(title)+'　<span class="hint">產製時間 '+esc(YEAR+"年"+(stamp.getMonth()+1)+"月"+stamp.getDate()+"日 "+pad(stamp.getHours())+"時"+pad(stamp.getMinutes())+"分")+'</span></div>'+result;
 }
-function exportReport(){
- let d=reportData(page),sheets=[];
+function exportReport(caseId=null){
+ let exportPage=caseId?"J301":page,d=reportData(exportPage,caseId),sheets=[];
  if(d.groups){
   let top=[...d.base],bottom=d.base.map(()=>""),merges=d.base.map((_,i)=>col(i)+"1:"+col(i)+"2"),k=d.base.length;
   for(let g of d.groups){top.push(g.title,...g.sub.slice(1).map(()=>""));bottom.push(...g.sub);if(g.sub.length>1)merges.push(col(k)+"1:"+col(k+g.sub.length-1)+"1");k+=g.sub.length}
   for(let t of d.tail){top.push(t);bottom.push("");merges.push(col(k)+"1:"+col(k)+"2");k++}
-  sheets.push({name:page,rows:[top,bottom,...d.rows],merges});
+  sheets.push({name:exportPage,rows:[top,bottom,...d.rows],merges});
  }else sheets.push({name:page,rows:[d.h,...d.rows]});
  if(d.top)sheets.push({name:"前五名",rows:[d.topH,...d.top]});
- download(xlsx(sheets),page+"_"+(applied.year||YEAR)+".xlsx");toast("已產製 Excel");
+ download(xlsx(sheets),caseId?caseId+".xlsx":page+"_"+(applied.year||YEAR)+".xlsx");toast("已產製 Excel");
 }
 function templateRows(){
  return page==="J31import"?[["縣市","報送年度",...quarters.map(q=>q+"登記執業家數")],["臺北市",YEAR,1200,1230,"",""]]:
@@ -520,7 +531,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.pick!==undefined){let t=document.getElementById(b.dataset.for);if(t){t.value=b.dataset.pick;syncForm(t);document.getElementById("pop-"+t.name).hidden=true}return}
  if(b.dataset.edit){openForm(page==="J31",b.dataset.edit);return}
  if(b.dataset.delete){let j=page==="J31",id=b.dataset.delete;confirmBox("刪除案件","確定刪除此筆案件？",()=>{let key=j?"j31":"j3";db[key]=db[key].filter(x=>x.id!==id||!scope(x));save();drawList();toast("已刪除")});return}
- if(b.dataset.caseExport){toast("案件匯出示意："+b.dataset.caseExport);return}
+ if(b.dataset.caseExport){exportReport(b.dataset.caseExport);return}
  if(b.dataset.up!==undefined||b.dataset.down!==undefined||b.dataset.remove!==undefined){
   if(b.dataset.remove!==undefined)tempSort.splice(+b.dataset.remove,1);
   else{let i=+(b.dataset.up??b.dataset.down),j=i+(b.dataset.up!==undefined?-1:1);if(j>=0&&j<tempSort.length)[tempSort[i],tempSort[j]]=[tempSort[j],tempSort[i]]}
@@ -611,9 +622,12 @@ function updateRegistrationGate(){
  if(page!=="J3form"||!draft)return;
  let allowed=(draft.register||[]).includes("已領租賃住宅服務業登記證"),q=document.getElementById("questions");
  if(!q)return;
- q.hidden=!allowed;
+ let section=q.closest("section"),signature=document.getElementById("signature"),signSection=signature?.closest("section"),follow=document.getElementById("follow");
+ if(section)section.hidden=!allowed;
+ if(signSection)signSection.hidden=!allowed;
+ if(follow)follow.hidden=!allowed;
  let w=document.getElementById("registrationWarning");
- if(!w){w=document.createElement("p");w.id="registrationWarning";w.setAttribute("role","alert");w.className="entry-errors";q.before(w)}
+ if(!w){w=document.createElement("p");w.id="registrationWarning";w.setAttribute("role","alert");w.className="entry-errors";(section||q).before(w)}
  w.textContent="如受檢對象未領有登記證，請改填「非法經營包租代管業務者紀錄表」";w.hidden=allowed;
 }
 function renderForm(){legacyRenderForm();updateRegistrationGate()}
@@ -626,7 +640,7 @@ function syncForm(t){
    if(m[1]==="Result"&&t.checked){a.result=t.value;if(a.result!=="不合格"){a.reasons=[];a.other=""}}
    if(m[1]==="Reason"){a.reasons=[...document.querySelectorAll('input[name="'+t.name+'"]:checked')].map(x=>x.value);if(!a.reasons.includes("其他"))a.other=""}
    if(m[1]==="Other")a.other=t.value;
-   if(m[1]==="Result"||m[1]==="Reason")refreshQuestion(17);
+   if(m[1]==="Result"||m[1]==="Reason"){refreshQuestion(17);drawFollow()}
    return;
   }
  }
