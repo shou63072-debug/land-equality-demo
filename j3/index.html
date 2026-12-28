@@ -628,7 +628,7 @@ function updateRegistrationGate(){
  if(follow)follow.hidden=!allowed;
  let w=document.getElementById("registrationWarning");
  if(!w){w=document.createElement("p");w.id="registrationWarning";w.setAttribute("role","alert");w.className="entry-errors";(section||q).before(w)}
- w.textContent="如受檢對象未領有登記證，請改填「非法經營包租代管業務者紀錄表」";w.hidden=allowed;
+ w.textContent="如受檢對象未領有登記證，請改填「J4非法經營包租代管業務者紀錄表」";w.hidden=allowed;
 }
 function renderForm(){legacyRenderForm();updateRegistrationGate()}
 function syncForm(t){
