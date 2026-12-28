@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>平權查核宣導系統｜J3 系列介面雛型 V12</title>
+<title>平權查核宣導系統｜J3 系列介面雛型 V13</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243849;font:15px/1.55 "Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f5f6f7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:6px;padding:9px 17px;font-weight:600;color:white;background:#285580}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #127db8;outline-offset:2px}.primary{background:#008cc8}.danger{background:#df414a}.success{background:#07864b}.export{background:#e8ad00;color:#242b30}.muted{background:#e7ecef;color:#354a5a}.small{padding:6px 11px;font-size:13px}.top{height:58px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:4;border-bottom:1px solid #d9e0e4}.brand{font-size:23px;font-weight:800;color:#1b3547;display:flex;align-items:center;gap:9px}.mark{border:3px solid #367395;border-right-color:#a5bc72;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#86a54d}.hamb{position:absolute;left:12px;background:#eef2f4;color:#263c4d;padding:7px 13px}.role{position:absolute;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:#576978}.role select{width:auto;padding:5px 9px;font-size:13px}.layout{display:flex;min-height:calc(100vh - 58px)}aside{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #dbe1e5;padding:19px 11px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}.sidecaption{font-size:12px;color:#617483;padding:0 12px 12px}.nav{width:100%;text-align:left;background:transparent;color:#304657;border-radius:4px;font-weight:500;margin:2px 0;padding:10px 12px}.nav.active{background:#e1edf4;color:#19496b;border-left:3px solid #346e97;font-weight:700}.nav:hover{background:#edf3f6}.subnav{border-left:1px solid #dbe3e8;margin:4px 0 0 12px;padding-left:6px}.subnav .nav{font-size:13px}.navhead{font-weight:700;padding-top:17px}body.collapsed aside{display:none}main{flex:1;min-width:0;padding:0 22px 32px;background:#fff} .crumb{font-size:12px;color:#50697b;padding-top:14px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:9px 0 16px}h1{font-size:clamp(21px,2.1vw,31px);line-height:1.3;color:#244f73;margin:0}h2{font-size:20px;color:#244f73;margin:0 0 12px}h3{font-size:17px;color:#284f6a;margin:0 0 9px}.actions,.buttons,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:rgba(255,255,255,.8);border:1px solid #d2dce2;border-radius:7px;padding:17px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;align-items:end}.field{display:block;font-weight:600;color:#344f62;font-size:14px}.field>span,.field>label{display:block;margin-bottom:5px}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #bac9d2;background:#fff;color:#233747;border-radius:5px;padding:8px 10px;width:100%;min-height:39px}input[type=radio],input[type=checkbox]{accent-color:#147aa8;width:16px;height:16px;margin:0}textarea{min-height:75px;resize:vertical}.formwrap{max-width:950px;margin:auto}.basic{display:grid;gap:14px;max-width:450px}.choices{display:flex;gap:10px 22px;flex-wrap:wrap;margin:7px 0}.choice{display:inline-flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}.question{padding:17px 0;border-top:1px solid #d1dce3}.question h3{line-height:1.6}.question .field,.follow .field{margin:12px 0;max-width:460px}.law,.hint{color:#607381;font-size:13px}.reason{padding:10px 13px;border-left:3px solid #d99336;background:#fff6e7;margin:9px 0}.reason .choice{display:flex;margin:5px 0}.tablebox{overflow:auto;border:1px solid #c3d0d9;border-radius:5px;background:rgba(255,255,255,.75)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;border:1px solid #c8d3da;text-align:left;vertical-align:top}th{background:#e1edf4;color:#28475e;white-space:nowrap;position:sticky;top:0;z-index:1}td{min-width:60px}tbody tr:nth-child(even){background:#f4f8fa}td .actions{flex-wrap:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#e5eaee;color:#435b6b;white-space:nowrap}.ok{background:#ddf2e4;color:#176c38}.bad{background:#fde3e1;color:#a92d30}.reporthead{margin:17px 0 9px;color:#285573;font-weight:700;font-size:19px}.empty{text-align:center;color:#617684;padding:28px}.footerbuttons{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:9px;background:#f6f9fa;border-top:1px solid #ccd8df;padding:12px;z-index:2}.notice{padding:10px 13px;border:1px solid #c6dbe8;background:#eef6fb;border-radius:5px;font-size:13px}.sig{border:1px dashed #91a8b5;background:white;width:100%;max-width:480px;touch-action:none;display:block}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>div{min-width:0}.searchselect{position:relative}.searchpop{position:absolute;top:100%;left:0;right:0;max-height:210px;overflow:auto;background:#fff;border:1px solid #aabdc8;box-shadow:0 5px 12px #18364b22;z-index:3}.searchpop button{display:block;text-align:left;background:white;color:#294359;font-weight:400;border-radius:0;width:100%;padding:7px 10px}.searchpop button:hover{background:#e5eff5}dialog{border:1px solid #bdccd6;border-radius:9px;padding:22px;width:min(430px,90vw);color:#263b4b}dialog::backdrop{background:#1a2e3b66}#toast{position:fixed;right:18px;bottom:18px;background:#244c68;color:white;padding:10px 17px;border-radius:6px;z-index:9;display:none}.nowrap{white-space:nowrap}.reporttable td{white-space:nowrap}.reporttable th{white-space:normal;min-width:85px}.separator{border:0;border-top:1px solid #cedae2;margin:17px 0}
 @media(max-width:850px){aside{width:190px}main{padding:0 12px 25px}.brand{font-size:17px}.role span{display:none}.dual{grid-template-columns:1fr}}@media(max-width:640px){aside{position:fixed;z-index:3;top:58px;left:0;box-shadow:3px 0 12px #0002;width:215px}.top .brand{font-size:15px}.mark{width:24px;height:24px}.role{right:5px}.role select{max-width:90px}.layout{display:block}}
-.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.rankgrid .tablebox{min-width:0}.rankgrid td{white-space:normal}@media(max-width:1050px){.rankgrid{grid-template-columns:1fr}}.entry-errors{border:1px solid #c97676;background:#fff6f4;padding:12px 16px;border-radius:6px;margin:0 0 14px;color:#862626}.entry-errors ul{margin:6px 0;padding-left:20px}.entry-errors button{background:transparent;color:inherit;padding:2px 0;text-align:left;font-weight:500;text-decoration:underline}.entry-invalid{outline:2px solid #b84646;outline-offset:2px}</style></head><body>
+.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.rankgrid .tablebox{min-width:0}.rankgrid td{white-space:normal}@media(max-width:1050px){.rankgrid{grid-template-columns:1fr}}.entry-errors{border:1px solid #c97676;background:#fff6f4;padding:12px 16px;border-radius:6px;margin:0 0 14px;color:#862626}.entry-errors ul{margin:6px 0;padding-left:20px}.entry-errors button{background:transparent;color:inherit;padding:2px 0;text-align:left;font-weight:500;text-decoration:underline}.entry-invalid{outline:2px solid #b84646;outline-offset:2px}.question-sub{border:1px solid #d2dce2;padding:14px;margin:12px 0;background:#fff}.question-sub h4{margin:0 0 10px;color:#284f6a;font-size:16px}.question-sub .field{margin-top:8px}.question-sub .sub-notes{border-left:2px solid #d2dce2;padding-left:12px;margin-top:10px}
+</style></head><body>
 <header class="top"><button class="hamb" id="hamb" aria-label="切換側邊選單">☰</button><div class="brand"><span class="mark">✓</span>平權查核宣導系統</div><div class="role"><span>雛型權限</span><select id="role" aria-label="雛型權限"><option value="all">中央</option><option value="臺北市">臺北市</option><option value="新北市">新北市</option></select></div></header>
 <div class="layout"><aside id="side"></aside><main id="main"></main></div><dialog id="dialog"><h2 id="dtitle"></h2><p id="dtext"></p><div class="actions"><button class="muted" id="dcancel">取消</button><button id="dok">確認</button></div></dialog><div id="toast" role="status"></div>
 
@@ -95,7 +96,8 @@ function seed(){
 }
 function loadDb(){
  try{
-  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV12"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV13"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let prior12=JSON.parse(localStorage.getItem("landJ3PrototypeV12"));if(prior12&&Array.isArray(prior12.j3)&&Array.isArray(prior12.j31))return prior12;
   let prior11=JSON.parse(localStorage.getItem("landJ3PrototypeV11"));if(prior11&&Array.isArray(prior11.j3)&&Array.isArray(prior11.j31))return prior11;
   let prior10=JSON.parse(localStorage.getItem("landJ3PrototypeV10"));if(prior10&&Array.isArray(prior10.j3)&&Array.isArray(prior10.j31))return prior10;
   let prior9=JSON.parse(localStorage.getItem("landJ3PrototypeV9"));if(prior9&&Array.isArray(prior9.j3)&&Array.isArray(prior9.j31))return prior9;
@@ -127,7 +129,7 @@ function legacyNormalizeDb(d){
  return d;
 }
 let db=normalizeDb(loadDb());
-function save(){try{localStorage.setItem("landJ3PrototypeV12",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
+function save(){try{localStorage.setItem("landJ3PrototypeV13",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
 function confirmBox(title,msg,fn){
  let d=document.getElementById("dialog");document.getElementById("dtitle").textContent=title;document.getElementById("dtext").textContent=msg;
@@ -601,6 +603,7 @@ function extraQuestionHtml(f){
  (list.length<2?button("新增一題","addOtherGroup","muted"):"");
 }
 function questionHtml(i){
+ if(i===13)return questionFourteenHtml();
  let q=Q[i],a=draft.answers[i],badNow=isBad(q,a,i);
  if(badNow&&q.reasons.length===1)a.reasons=[q.reasons[0]];
  let title=i===17?'<div class="other-title"><h3>十八、其他</h3>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查題目" placeholder="輸入其他檢查題目"')+'</div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
@@ -617,6 +620,25 @@ function questionHtml(i){
  }).join("");
  return title+(q.law&&q.law!=="無"?'<div class="law">依據：'+esc(q.law)+'</div>':"")+result+reasons+(notes?field("備註",notes):"")+
  (i===17?'<div id="extraGroups">'+extraQuestionHtml(draft)+'</div>':"");
+}
+function questionFourteenHtml(){
+ let q=Q[13],a=draft.answers[13],n=q.notes,active=applicableNotes(13,a);
+ function note(k){
+  let name="note_13_"+k,v=a.notes?.[n[k]]||"",control;
+  if(k===0||k===4)control=radios(name,["無經營代管業","有經營代管業"],v);
+  else if(k===2)control=radios(name,[["無網站","無網站"],["有網站","有網站（網址）"]],v);
+  else control=inp(name,v);
+  let label=({0:"無經營代管業／有經營代管業",1:"代管費計算方式",2:"(1)無網站／有網站（網址）",3:"網址",4:"(2)無經營代管業／有經營代管業",5:"代管費計算方式",6:"處所未揭示之文件、資訊",7:"網站未揭示之文件、資訊"})[k];
+  return entryField(label,true,control);
+ }
+ function sub(k,title,indices){
+  let notes=indices.filter(i=>active.includes(n[i])).map(note).join("");
+  return '<section class="question-sub"><h4>'+esc(title)+'</h4>'+field("檢查結果",radios("q13_"+k,resultChoices(13),k?a.result2:a.result))+
+   (notes?'<div class="sub-notes"><b>備註</b>'+notes+'</div>':"")+'</section>';
+ }
+ let reasons=isBad(q,a,13)?'<div class="reason"><b>不合格情形</b>'+checks("reason13",q.reasons,a.reasons)+'</div>':"";
+ return '<h3>十四、'+esc(q.title)+'</h3><div class="law">依據：'+esc(q.law)+'</div>'+
+  sub(0,"1.營業處所是否揭示前述資訊？",[0,1,6])+sub(1,"2.網站是否揭示前述資訊？",[2,3,4,5,7])+reasons;
 }
 function updateRegistrationGate(){
  if(page!=="J3form"||!draft)return;
