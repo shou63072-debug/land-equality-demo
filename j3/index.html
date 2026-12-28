@@ -230,7 +230,7 @@ function resultChoices(i){
  let q=Q[i];return i===17?["合格","不合格"]:i===2?[["是","有（不合格）"],["否","無（合格）"]]:[["是","是（"+(q.reverse?"不合格":"合格")+"）"],["否","否（"+(q.reverse?"合格":"不合格")+"）"],...(q.extra?[q.extra]:[])];
 }
 function noteLabel(i,n){
- if(i!==5)return n;
+ if(i!==4)return n;
  return ({"已備查人數":"僱用租賃住宅管理人員已備查人數","未備查人數":"未備查人數","未備查專任人數":"未備查（專任）人數","未備查兼任人數":"未備查（兼任）人數"})[n]||n;
 }
 function legacyQuestionHtml(i){
