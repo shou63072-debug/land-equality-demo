@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>平權查核宣導系統｜J3 系列介面雛型 V15</title>
+<title>平權查核宣導系統｜J3 系列介面雛型 V16</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243849;font:15px/1.55 "Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f5f6f7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:6px;padding:9px 17px;font-weight:600;color:white;background:#285580}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #127db8;outline-offset:2px}.primary{background:#008cc8}.danger{background:#df414a}.success{background:#07864b}.export{background:#e8ad00;color:#242b30}.muted{background:#e7ecef;color:#354a5a}.small{padding:6px 11px;font-size:13px}.top{height:58px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:4;border-bottom:1px solid #d9e0e4}.brand{font-size:23px;font-weight:800;color:#1b3547;display:flex;align-items:center;gap:9px}.mark{border:3px solid #367395;border-right-color:#a5bc72;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#86a54d}.hamb{position:absolute;left:12px;background:#eef2f4;color:#263c4d;padding:7px 13px}.role{position:absolute;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:#576978}.role select{width:auto;padding:5px 9px;font-size:13px}.layout{display:flex;min-height:calc(100vh - 58px)}aside{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #dbe1e5;padding:19px 11px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}.sidecaption{font-size:12px;color:#617483;padding:0 12px 12px}.nav{width:100%;text-align:left;background:transparent;color:#304657;border-radius:4px;font-weight:500;margin:2px 0;padding:10px 12px}.nav.active{background:#e1edf4;color:#19496b;border-left:3px solid #346e97;font-weight:700}.nav:hover{background:#edf3f6}.subnav{border-left:1px solid #dbe3e8;margin:4px 0 0 12px;padding-left:6px}.subnav .nav{font-size:13px}.navhead{font-weight:700;padding-top:17px}body.collapsed aside{display:none}main{flex:1;min-width:0;padding:0 22px 32px;background:#fff} .crumb{font-size:12px;color:#50697b;padding-top:14px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:9px 0 16px}h1{font-size:clamp(21px,2.1vw,31px);line-height:1.3;color:#244f73;margin:0}h2{font-size:20px;color:#244f73;margin:0 0 12px}h3{font-size:17px;color:#284f6a;margin:0 0 9px}.actions,.buttons,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:rgba(255,255,255,.8);border:1px solid #d2dce2;border-radius:7px;padding:17px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;align-items:end}.field{display:block;font-weight:600;color:#344f62;font-size:14px}.field>span,.field>label{display:block;margin-bottom:5px}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #bac9d2;background:#fff;color:#233747;border-radius:5px;padding:8px 10px;width:100%;min-height:39px}input[type=radio],input[type=checkbox]{accent-color:#147aa8;width:16px;height:16px;margin:0}textarea{min-height:75px;resize:vertical}.formwrap{max-width:950px;margin:auto}.basic{display:grid;gap:14px;max-width:450px}.choices{display:flex;gap:10px 22px;flex-wrap:wrap;margin:7px 0}.choice{display:inline-flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}.question{padding:17px 0;border-top:1px solid #d1dce3}.question h3{line-height:1.6}.question .field,.follow .field{margin:12px 0;max-width:460px}.law,.hint{color:#607381;font-size:13px}.reason{padding:10px 13px;border-left:3px solid #d99336;background:#fff6e7;margin:9px 0}.reason .choice{display:flex;margin:5px 0}.tablebox{overflow:auto;border:1px solid #c3d0d9;border-radius:5px;background:rgba(255,255,255,.75)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;border:1px solid #c8d3da;text-align:left;vertical-align:top}th{background:#e1edf4;color:#28475e;white-space:nowrap;position:sticky;top:0;z-index:1}td{min-width:60px}tbody tr:nth-child(even){background:#f4f8fa}td .actions{flex-wrap:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#e5eaee;color:#435b6b;white-space:nowrap}.ok{background:#ddf2e4;color:#176c38}.bad{background:#fde3e1;color:#a92d30}.reporthead{margin:17px 0 9px;color:#285573;font-weight:700;font-size:19px}.empty{text-align:center;color:#617684;padding:28px}.footerbuttons{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:9px;background:#f6f9fa;border-top:1px solid #ccd8df;padding:12px;z-index:2}.notice{padding:10px 13px;border:1px solid #c6dbe8;background:#eef6fb;border-radius:5px;font-size:13px}.sig{border:1px dashed #91a8b5;background:white;width:100%;max-width:480px;touch-action:none;display:block}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>div{min-width:0}.searchselect{position:relative}.searchpop{position:absolute;top:100%;left:0;right:0;max-height:210px;overflow:auto;background:#fff;border:1px solid #aabdc8;box-shadow:0 5px 12px #18364b22;z-index:3}.searchpop button{display:block;text-align:left;background:white;color:#294359;font-weight:400;border-radius:0;width:100%;padding:7px 10px}.searchpop button:hover{background:#e5eff5}dialog{border:1px solid #bdccd6;border-radius:9px;padding:22px;width:min(430px,90vw);color:#263b4b}dialog::backdrop{background:#1a2e3b66}#toast{position:fixed;right:18px;bottom:18px;background:#244c68;color:white;padding:10px 17px;border-radius:6px;z-index:9;display:none}.nowrap{white-space:nowrap}.reporttable td{white-space:nowrap}.reporttable th{white-space:normal;min-width:85px}.separator{border:0;border-top:1px solid #cedae2;margin:17px 0}
 @media(max-width:850px){aside{width:190px}main{padding:0 12px 25px}.brand{font-size:17px}.role span{display:none}.dual{grid-template-columns:1fr}}@media(max-width:640px){aside{position:fixed;z-index:3;top:58px;left:0;box-shadow:3px 0 12px #0002;width:215px}.top .brand{font-size:15px}.mark{width:24px;height:24px}.role{right:5px}.role select{max-width:90px}.layout{display:block}}
@@ -124,13 +124,20 @@ function seed(){
    f.penaltyReason="未依規定辦理";f.penaltyDate=f.date;f.amount="30000";f.noPenalty="已限期改善";f.improved="否";f.revoked="否";
    if(k===17){f.otherTopic18="租賃服務資訊揭示";f.answers[k].reasons=["其他"];f.answers[k].other="現場未提供完整服務資訊"}
   }
+  // 展示前五名及並列的模擬資料。
+  if(i<8){
+   for(let [k,n] of [[1,8],[3,7],[4,6],[5,5],[6,4],[7,4],[8,2]])if(i<n){
+    f.answers[k].result=Q[k].reverse?"是":"否";f.answers[k].reasons=[Q[k].reasons[0]];
+   }
+  }
   f.status=i===11?"草稿":overall(f);j3.push(f);
  }
  return {j3,j31};
 }
 function loadDb(){
  try{
-  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV15"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV16"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let prior15=JSON.parse(localStorage.getItem("landJ3PrototypeV15"));if(prior15&&Array.isArray(prior15.j3)&&Array.isArray(prior15.j31))return prior15;
   let prior14=JSON.parse(localStorage.getItem("landJ3PrototypeV14"));if(prior14&&Array.isArray(prior14.j3)&&Array.isArray(prior14.j31))return prior14;
   let prior13=JSON.parse(localStorage.getItem("landJ3PrototypeV13"));if(prior13&&Array.isArray(prior13.j3)&&Array.isArray(prior13.j31))return prior13;
   let prior12=JSON.parse(localStorage.getItem("landJ3PrototypeV12"));if(prior12&&Array.isArray(prior12.j3)&&Array.isArray(prior12.j31))return prior12;
@@ -165,7 +172,7 @@ function legacyNormalizeDb(d){
  return d;
 }
 let db=normalizeDb(loadDb());
-function save(){try{localStorage.setItem("landJ3PrototypeV15",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
+function save(){try{localStorage.setItem("landJ3PrototypeV16",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
 function confirmBox(title,msg,fn){
  let d=document.getElementById("dialog");document.getElementById("dtitle").textContent=title;document.getElementById("dtext").textContent=msg;
@@ -444,7 +451,9 @@ function reportData(id,caseId=null){
   let calc=(label,cs)=>{let rows=bads.filter(x=>cs.includes(x.city));return [label,rows.length,...reasonList.map(r=>count(rows,r))]};
   return {h,rows:[...(!selected?[calc("全國合計",cities),calc("六都合計",CITIES.slice(0,6)),["全國合計百分比",bads.length?100:0,...counts.map(n=>pct(n,bads.length))],["全國排序","",...ranks]]:[]),...cities.map(c=>calc(c,[c]))],percentRows:!selected?[2]:[]};
  }
- let all=reasonList.map((r,i)=>[r.label,counts[i],pct(counts[i],bads.length),ranks[i]]);
+ // 相同件數並列，下一個不同件數依序遞增名次。零件數不列入排名。
+ let distinct=[...new Set(counts.filter(n=>n>0))].sort((a,b)=>b-a),denseRanks=new Map(distinct.map((n,i)=>[n,i+1]));
+ let all=reasonList.map((r,i)=>[r.label,counts[i],pct(counts[i],bads.length),denseRanks.get(counts[i])||0]);
  let top=all.filter(r=>r[3]>0&&r[3]<=5).sort((a,b)=>a[3]-b[3]);
  return {h:["不合格原因","不符件數","百分比(%)","排序"],rows:[[selected||"全國合計",bads.length,bads.length?100:0,0],...all],percentCols:[2],topH:["排名","不合格原因","不符件數","百分比(%)"],top:top.map(r=>[r[3],r[0],r[1],r[2]])};
 }
