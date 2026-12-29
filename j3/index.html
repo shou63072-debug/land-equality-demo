@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>平權查核宣導系統｜J3 系列介面雛型 V14</title>
+<title>平權查核宣導系統｜J3 系列介面雛型 V15</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243849;font:15px/1.55 "Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f5f6f7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:6px;padding:9px 17px;font-weight:600;color:white;background:#285580}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #127db8;outline-offset:2px}.primary{background:#008cc8}.danger{background:#df414a}.success{background:#07864b}.export{background:#e8ad00;color:#242b30}.muted{background:#e7ecef;color:#354a5a}.small{padding:6px 11px;font-size:13px}.top{height:58px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:4;border-bottom:1px solid #d9e0e4}.brand{font-size:23px;font-weight:800;color:#1b3547;display:flex;align-items:center;gap:9px}.mark{border:3px solid #367395;border-right-color:#a5bc72;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#86a54d}.hamb{position:absolute;left:12px;background:#eef2f4;color:#263c4d;padding:7px 13px}.role{position:absolute;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:#576978}.role select{width:auto;padding:5px 9px;font-size:13px}.layout{display:flex;min-height:calc(100vh - 58px)}aside{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #dbe1e5;padding:19px 11px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}.sidecaption{font-size:12px;color:#617483;padding:0 12px 12px}.nav{width:100%;text-align:left;background:transparent;color:#304657;border-radius:4px;font-weight:500;margin:2px 0;padding:10px 12px}.nav.active{background:#e1edf4;color:#19496b;border-left:3px solid #346e97;font-weight:700}.nav:hover{background:#edf3f6}.subnav{border-left:1px solid #dbe3e8;margin:4px 0 0 12px;padding-left:6px}.subnav .nav{font-size:13px}.navhead{font-weight:700;padding-top:17px}body.collapsed aside{display:none}main{flex:1;min-width:0;padding:0 22px 32px;background:#fff} .crumb{font-size:12px;color:#50697b;padding-top:14px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:9px 0 16px}h1{font-size:clamp(21px,2.1vw,31px);line-height:1.3;color:#244f73;margin:0}h2{font-size:20px;color:#244f73;margin:0 0 12px}h3{font-size:17px;color:#284f6a;margin:0 0 9px}.actions,.buttons,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:rgba(255,255,255,.8);border:1px solid #d2dce2;border-radius:7px;padding:17px;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;align-items:end}.field{display:block;font-weight:600;color:#344f62;font-size:14px}.field>span,.field>label{display:block;margin-bottom:5px}input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #bac9d2;background:#fff;color:#233747;border-radius:5px;padding:8px 10px;width:100%;min-height:39px}input[type=radio],input[type=checkbox]{accent-color:#147aa8;width:16px;height:16px;margin:0}textarea{min-height:75px;resize:vertical}.formwrap{max-width:950px;margin:auto}.basic{display:grid;gap:14px;max-width:450px}.choices{display:flex;gap:10px 22px;flex-wrap:wrap;margin:7px 0}.choice{display:inline-flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}.question{padding:17px 0;border-top:1px solid #d1dce3}.question h3{line-height:1.6}.question .field,.follow .field{margin:12px 0;max-width:460px}.law,.hint{color:#607381;font-size:13px}.reason{padding:10px 13px;border-left:3px solid #d99336;background:#fff6e7;margin:9px 0}.reason .choice{display:flex;margin:5px 0}.tablebox{overflow:auto;border:1px solid #c3d0d9;border-radius:5px;background:rgba(255,255,255,.75)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;border:1px solid #c8d3da;text-align:left;vertical-align:top}th{background:#e1edf4;color:#28475e;white-space:nowrap;position:sticky;top:0;z-index:1}td{min-width:60px}tbody tr:nth-child(even){background:#f4f8fa}td .actions{flex-wrap:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#e5eaee;color:#435b6b;white-space:nowrap}.ok{background:#ddf2e4;color:#176c38}.bad{background:#fde3e1;color:#a92d30}.reporthead{margin:17px 0 9px;color:#285573;font-weight:700;font-size:19px}.empty{text-align:center;color:#617684;padding:28px}.footerbuttons{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:9px;background:#f6f9fa;border-top:1px solid #ccd8df;padding:12px;z-index:2}.notice{padding:10px 13px;border:1px solid #c6dbe8;background:#eef6fb;border-radius:5px;font-size:13px}.sig{border:1px dashed #91a8b5;background:white;width:100%;max-width:480px;touch-action:none;display:block}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>div{min-width:0}.searchselect{position:relative}.searchpop{position:absolute;top:100%;left:0;right:0;max-height:210px;overflow:auto;background:#fff;border:1px solid #aabdc8;box-shadow:0 5px 12px #18364b22;z-index:3}.searchpop button{display:block;text-align:left;background:white;color:#294359;font-weight:400;border-radius:0;width:100%;padding:7px 10px}.searchpop button:hover{background:#e5eff5}dialog{border:1px solid #bdccd6;border-radius:9px;padding:22px;width:min(430px,90vw);color:#263b4b}dialog::backdrop{background:#1a2e3b66}#toast{position:fixed;right:18px;bottom:18px;background:#244c68;color:white;padding:10px 17px;border-radius:6px;z-index:9;display:none}.nowrap{white-space:nowrap}.reporttable td{white-space:nowrap}.reporttable th{white-space:normal;min-width:85px}.separator{border:0;border-top:1px solid #cedae2;margin:17px 0}
 @media(max-width:850px){aside{width:190px}main{padding:0 12px 25px}.brand{font-size:17px}.role span{display:none}.dual{grid-template-columns:1fr}}@media(max-width:640px){aside{position:fixed;z-index:3;top:58px;left:0;box-shadow:3px 0 12px #0002;width:215px}.top .brand{font-size:15px}.mark{width:24px;height:24px}.role{right:5px}.role select{max-width:90px}.layout{display:block}}
 .rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.rankgrid .tablebox{min-width:0}.rankgrid td{white-space:normal}@media(max-width:1050px){.rankgrid{grid-template-columns:1fr}}.entry-errors{border:1px solid #c97676;background:#fff6f4;padding:12px 16px;border-radius:6px;margin:0 0 14px;color:#862626}.entry-errors ul{margin:6px 0;padding-left:20px}.entry-errors button{background:transparent;color:inherit;padding:2px 0;text-align:left;font-weight:500;text-decoration:underline}.entry-invalid{outline:2px solid #b84646;outline-offset:2px}.question-sub{border:1px solid #d2dce2;padding:14px;margin:12px 0;background:#fff}.question-sub h4{margin:0 0 10px;color:#284f6a;font-size:16px}.question-sub .field{margin-top:8px}.question-sub .sub-notes{border-left:2px solid #d2dce2;padding-left:12px;margin-top:10px}
 .radio-clear{font:inherit;font-size:12px;line-height:1.4;padding:2px 9px;border:1px solid #8795a5;background:white;color:#31465a;border-radius:5px;cursor:pointer}
 .bad-result{color:#c00000}.report-cell{white-space:pre-line;vertical-align:top}.report-note{margin:8px 0 14px;color:#526476}
+.other-group-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.other-group-head h4{margin:0;white-space:nowrap;color:#284f6a}.other-group-head input{flex:1;min-width:160px;max-width:420px}.other-group-head button{white-space:nowrap}.other-group{border:1px solid #d2dce2;padding:12px;margin:12px 0;background:#fff}.other-group .field{margin:10px 0}
+.other-reasons .choices{display:grid;gap:8px}.other-reasons .field{max-width:600px;margin:12px 0 0}.other-reasons textarea{width:100%;min-height:44px}
 </style></head><body>
 <header class="top"><button class="hamb" id="hamb" aria-label="切換側邊選單">☰</button><div class="brand"><span class="mark">✓</span>平權查核宣導系統</div><div class="role"><span>雛型權限</span><select id="role" aria-label="雛型權限"><option value="all">中央</option><option value="臺北市">臺北市</option><option value="新北市">新北市</option></select></div></header>
 <div class="layout"><aside id="side"></aside><main id="main"></main></div><dialog id="dialog"><h2 id="dtitle"></h2><p id="dtext"></p><div class="actions"><button class="muted" id="dcancel">取消</button><button id="dok">確認</button></div></dialog><div id="toast" role="status"></div>
@@ -128,7 +130,8 @@ function seed(){
 }
 function loadDb(){
  try{
-  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV14"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let saved=JSON.parse(localStorage.getItem("landJ3PrototypeV15"));if(saved&&Array.isArray(saved.j3)&&Array.isArray(saved.j31))return saved;
+  let prior14=JSON.parse(localStorage.getItem("landJ3PrototypeV14"));if(prior14&&Array.isArray(prior14.j3)&&Array.isArray(prior14.j31))return prior14;
   let prior13=JSON.parse(localStorage.getItem("landJ3PrototypeV13"));if(prior13&&Array.isArray(prior13.j3)&&Array.isArray(prior13.j31))return prior13;
   let prior12=JSON.parse(localStorage.getItem("landJ3PrototypeV12"));if(prior12&&Array.isArray(prior12.j3)&&Array.isArray(prior12.j31))return prior12;
   let prior11=JSON.parse(localStorage.getItem("landJ3PrototypeV11"));if(prior11&&Array.isArray(prior11.j3)&&Array.isArray(prior11.j31))return prior11;
@@ -162,7 +165,7 @@ function legacyNormalizeDb(d){
  return d;
 }
 let db=normalizeDb(loadDb());
-function save(){try{localStorage.setItem("landJ3PrototypeV14",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
+function save(){try{localStorage.setItem("landJ3PrototypeV15",JSON.stringify(db));return true}catch(e){toast("瀏覽器無法保存資料，請檢查儲存空間");return false}}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
 function confirmBox(title,msg,fn){
  let d=document.getElementById("dialog");document.getElementById("dtitle").textContent=title;document.getElementById("dtext").textContent=msg;
@@ -271,7 +274,7 @@ function noteLabel(i,n){
 function legacyQuestionHtml(i){
  let q=Q[i],a=draft.answers[i],badNow=isBad(q,a,i);
  if(badNow&&q.reasons.length===1)a.reasons=[q.reasons[0]];
- let title=i===17?'<div class="other-title"><h3>十八、其他</h3>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查題目" placeholder="輸入其他檢查題目"')+'</div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
+ let title=i===17?'<h3>十八、其他</h3><div class="other-group"><div class="other-group-head"><h4>其他檢查事項 1</h4>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查事項 1 題目" placeholder="輸入其他檢查題目"')+'</div></div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
  let required=i!==17;
  let result=q.groups?q.groups.map((g,k)=>entryField(g,required,radios("q"+i+"_"+k,resultChoices(i),k?a.result2:a.result))).join(""):
  entryField("檢查結果",required,radios("q"+i+"_0",resultChoices(i),a.result));
@@ -431,7 +434,7 @@ function reportData(id,caseId=null){
  }
  if(id==="J302"){
   let h=["縣市","1.檢舉件數","2.業務檢查件數(含檢舉及自主)","3.開業家數","4.業檢占開業比例(%)","5.符合件數","6.符合件數比例(%)","7.不符件數","8.不符比例(%)","9.輔導改善家數","10.輔導改善家數比例(%)","11.處罰件數","12.處罰金額"];
-  function calc(label,cs){let rr=cases.filter(x=>cs.includes(x.city)),n=rr.length,b=rr.filter(x=>x.status==="不合格"),ok=rr.filter(x=>x.status==="合格").length,imp=b.filter(x=>x.improved==="是").length,pen=b.filter(x=>x.penalty==="裁罰"),ls=cs.map(latest).filter(v=>v!=null),count=ls.reduce((a,v)=>a+v,0);return [label,rr.filter(x=>x.report==="是").length,n,ls.length?count:"",pct(n,count),ok,pct(ok,n),b.length,pct(b.length,n),imp,pct(imp,b.length),pen.length,pen.reduce((a,x)=>a+(+x.amount||0),0)]}
+  function calc(label,cs){let rr=cases.filter(x=>cs.includes(x.city)),n=rr.length,b=rr.filter(x=>x.status==="不合格"),ok=rr.filter(x=>x.status==="合格").length,imp=b.filter(x=>x.improved==="是").length,pen=b.filter(x=>x.penalty==="裁罰"),ls=cs.map(latest).filter(v=>v!=null),count=ls.reduce((a,v)=>a+v,0);return [label,rr.filter(x=>x.report==="是").length,n,ls.length?count:"",pct(n,count),ok,pct(ok,n),b.length,n?+(100-pct(ok,n)).toFixed(2):0,imp,pct(imp,b.length),pen.length,pen.reduce((a,x)=>a+(+x.amount||0),0)]}
   return {h,rows:[...(!selected?[calc("全國合計",cities),calc("六都合計",CITIES.slice(0,6))]:[]),...cities.map(c=>calc(c,[c]))],percentCols:[4,6,8,10],moneyCols:[12]};
  }
  let bads=cases.filter(x=>x.status==="不合格"),count=(rows,r)=>rows.filter(x=>(x.answers?.[r.i]?.reasons||[]).includes(r.r)||(r.i===17&&(x.otherGroups||[]).some(a=>a.result==="不合格"&&(a.reasons||[]).includes(r.r)))).length;
@@ -472,8 +475,8 @@ function drawReport(){
  let d=reportData(page),city=role==="all"?(applied.city||"全國"):role,year=applied.year||YEAR,stamp=new Date();
  let title=page+" "+REPORT_TITLES[page]+"－"+city+" "+year+"年",result="";
  if(d.groups){
-  let top=d.base.map(x=>'<th rowspan="2">'+esc(x)+'</th>').join("")+d.groups.map(g=>'<th class="group-title" colspan="'+g.sub.length+'">'+esc(g.title)+'</th>').join("")+d.tail.map(x=>'<th rowspan="2">'+esc(x)+'</th>').join("");
-  let sub=d.groups.flatMap(g=>g.sub).map(x=>'<th>'+esc(x)+'</th>').join("");
+  let top=d.base.map((x,i)=>i===4?'<th colspan="2">受檢對象</th>':i===5?"":'<th rowspan="2">'+esc(x)+'</th>').join("")+d.groups.map(g=>'<th class="group-title" colspan="'+g.sub.length+'">'+esc(g.title)+'</th>').join("")+d.tail.map(x=>'<th rowspan="2">'+esc(x)+'</th>').join("");
+  let sub=[...d.base.slice(4,6).map(x=>x.replace("受檢對象－","")),...d.groups.flatMap(g=>g.sub)].map(x=>'<th>'+esc(x)+'</th>').join("");
   result='<div class="tablebox"><table class="group-report"><thead><tr>'+top+'</tr><tr>'+sub+'</tr></thead><tbody>'+
    (d.rows.map((r,i)=>'<tr>'+r.map((v,j)=>'<td class="report-cell">'+reportCellHtml(d,v,i,j)+'</td>').join("")+'</tr>').join("")||'<tr><td colspan="'+d.h.length+'">查無資料</td></tr>')+'</tbody></table></div>';
  }else if(d.top){
@@ -485,7 +488,7 @@ function drawReport(){
 function exportReport(caseId=null){
  let exportPage=caseId?"J301":page,d=reportData(exportPage,caseId),sheets=[];
  if(d.groups){
-  let top=[...d.base],bottom=d.base.map(()=>""),merges=d.base.map((_,i)=>col(i)+"1:"+col(i)+"2"),k=d.base.length;
+  let top=[...d.base],bottom=d.base.map(()=>""),merges=d.base.map((_,i)=>i===4||i===5?null:col(i)+"1:"+col(i)+"2").filter(Boolean),k=d.base.length;top[4]="受檢對象";top[5]="";bottom[4]="公司";bottom[5]="分設營業處所";merges.push("E1:F1");
   for(let g of d.groups){top.push(g.title,...g.sub.slice(1).map(()=>""));bottom.push(...g.sub);if(g.sub.length>1)merges.push(col(k)+"1:"+col(k+g.sub.length-1)+"1");k+=g.sub.length}
   for(let t of d.tail){top.push(t);bottom.push("");merges.push(col(k)+"1:"+col(k)+"2");k++}
   sheets.push({name:exportPage,rows:[top,bottom,...d.rows],merges,dataStart:2,resultCols:d.resultCols,moneyCols:d.moneyCols});
@@ -643,23 +646,28 @@ function applicableNotes(i,a){
  return Q[i].notes;
 }
 function extraGroups(f){return f.otherGroups||[]}
+function otherReasonHtml(name,selected,otherName,otherValue){
+ return '<div class="reason other-reasons"><b>不合格情形</b>'+checks(name,Q[17].reasons,selected)+
+ ((selected||[]).includes("其他")?field("其他不合格情形",area(otherName,otherValue)):"")+'</div>';
+}
 function extraQuestionHtml(f){
  let list=extraGroups(f);
- return list.map((a,k)=>'<div class="reason"><h3>其他檢查事項 '+(k+2)+'</h3>'+
- field("檢查題目",inp("extraTopic"+k,a.topic))+
+ return list.map((a,k)=>'<div class="other-group"><div class="other-group-head"><h4>其他檢查事項 '+(k+2)+'</h4>'+
+ inp("extraTopic"+k,a.topic,"text",'aria-label="其他檢查事項 '+(k+2)+' 題目" placeholder="輸入其他檢查題目"')+
+ '<button type="button" class="muted small" data-action="removeOtherGroup" data-index="'+k+'">刪除此題</button></div>'+
  field("檢查結果",radios("extraResult"+k,["合格","不合格"],a.result))+
- (a.result==="不合格"?field("不合格情形",checks("extraReason"+k,Q[17].reasons,a.reasons)+(a.reasons.includes("其他")?field("其他不合格情形",inp("extraOther"+k,a.other)):"")):"")+
- '<button type="button" class="muted small" data-action="removeOtherGroup" data-index="'+k+'">刪除此題</button></div>').join("")+
- (list.length<2?button("新增一題","addOtherGroup","muted"):"");
+ (a.result==="不合格"?otherReasonHtml("extraReason"+k,a.reasons,"extraOther"+k,a.other):"")+
+ '</div>').join("")+(list.length<2?button("新增一題","addOtherGroup","muted"):"");
 }
 function questionHtml(i){
  if(i===13)return questionFourteenHtml();
  let q=Q[i],a=draft.answers[i],badNow=isBad(q,a,i);
  if(badNow&&q.reasons.length===1)a.reasons=[q.reasons[0]];
- let title=i===17?'<div class="other-title"><h3>十八、其他</h3>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查題目" placeholder="輸入其他檢查題目"')+'</div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
+ let title=i===17?'<h3>十八、其他</h3><div class="other-group"><div class="other-group-head"><h4>其他檢查事項 1</h4>'+inp("otherTopic18",draft.otherTopic18,'text','aria-label="其他檢查事項 1 題目" placeholder="輸入其他檢查題目"')+'</div></div>':'<h3>'+NUM[i]+'、'+esc(q.title)+'</h3>';
  let result=q.groups?q.groups.map((g,k)=>entryField(g,true,radios("q"+i+"_"+k,resultChoices(i),k?a.result2:a.result))).join(""):entryField("檢查結果",i!==17,radios("q"+i+"_0",resultChoices(i),a.result));
  let reasons=badNow?'<div class="reason"><b>不合格情形</b><div class="choices">'+q.reasons.map(r=>'<label class="choice"><input type="checkbox" name="reason'+i+'" value="'+esc(r)+'" '+((a.reasons||[]).includes(r)?"checked":"")+(q.reasons.length===1?" disabled":"")+'> '+esc(r)+'</label>').join("")+'</div>'+
  (i===17&&(a.reasons||[]).includes("其他")?entryField("其他不合格情形",true,inp("reasonOther",a.other)):"")+'</div>':"";
+ if(i===17&&badNow)reasons=otherReasonHtml("reason17",a.reasons,"reasonOther",a.other);
  let notes=applicableNotes(i,a).map(n=>{
   let k=q.notes.indexOf(n),name="note_"+i+"_"+k,v=a.notes?.[n]||"",control;
   if(i===13&&[0,4].includes(k))control=radios(name,["無經營代管業","有經營代管業"],v);
